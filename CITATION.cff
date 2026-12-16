@@ -1,0 +1,32 @@
+# DRAFT pending approval by the authors: contributions, funding statement, licence and DOI.
+# Generated from _authors.yml (Beyond-Local-Statistics) by tools/sync_metadata.py.
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+type: software
+title: "Beyond Local Statistics: Can Collective Network Signatures Reveal Underlying Geometry?"
+version: 1.0.0
+authors:
+  - family-names: Singh
+    given-names: Aaryan
+    affiliation: "Jaypee University of Information Technology (JUIT), Solan, Himachal Pradesh, India"
+    email: theaaryansinghhh@gmail.com
+    website: "https://theaaryansinghh.github.io/"
+  - family-names: Iyer
+    given-names: Arvind
+    affiliation: "Princess Margaret Cancer Centre, University Health Network, Toronto, Ontario, Canada"
+    email: arvindkrishnamurthy.iyer@uhn.ca
+    website: "https://arvindkiyer.com/"
+    orcid: "https://orcid.org/0000-0002-8247-700X"
+repository-code: "https://github.com/curiogen/Signatures-Induced-by-Network-Geometry"
+abstract: >-
+  Code, results and article for a study of correlation spectra of structural observables across
+  ensembles of hyperbolic, Euclidean (Waxman), randomized and empirical networks, conducted
+  independently through the CurioGen research mentorship initiative.
+keywords:
+  - network science
+  - hyperbolic networks
+  - random graphs
+  - correlation spectra
+  - null models
+# license: to be decided before release
+# doi: added after the Zenodo deposit

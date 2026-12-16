@@ -1,0 +1,32 @@
+{
+  "title": "Beyond Local Statistics: Can Collective Network Signatures Reveal Underlying Geometry?",
+  "version": "1.0.0",
+  "upload_type": "software",
+  "description": "Code, numerical results, figures and article for a study of correlation spectra of structural observables across ensembles of hyperbolic, Euclidean (Waxman), randomized and empirical networks. This work was conducted independently through the CurioGen research mentorship initiative. Institutional affiliations are provided for author identification only. The views, findings and conclusions presented in this work are those of the authors and do not necessarily reflect those of their affiliated institutions. DRAFT pending approval by the authors: contributions, funding statement, licence and DOI.",
+  "creators": [
+    {
+      "name": "Singh, Aaryan",
+      "affiliation": "Jaypee University of Information Technology (JUIT), Solan, Himachal Pradesh, India"
+    },
+    {
+      "name": "Iyer, Arvind",
+      "affiliation": "Princess Margaret Cancer Centre, University Health Network, Toronto, Ontario, Canada",
+      "orcid": "0000-0002-8247-700X"
+    }
+  ],
+  "keywords": [
+    "network science",
+    "hyperbolic networks",
+    "random graphs",
+    "correlation spectra",
+    "null models"
+  ],
+  "notes": "This work was undertaken through the CurioGen research mentorship initiative.",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/curiogen/Signatures-Induced-by-Network-Geometry",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ]
+}
