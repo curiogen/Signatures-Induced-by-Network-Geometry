@@ -1,10 +1,9 @@
-# Changes in the corrected analysis (Version 0.9 working draft, to become Version 1.0.0)
+# Changes from the January 2026 analysis
 
-This version corrects the analysis first published in this repository in January 2026 (last earlier
-commit: `728f888`). The corrections are made inside the original scripts, which keep their names, folders and
+Version 0.9 (working draft) revises the analysis first published in this repository in January 2026 (last
+commit of that version: `728f888`). The corrections are made inside the original scripts, which keep their names, folders and
 procedural structure. Code that is shared by many scripts (the network models, the observables, the spectral
-statistics and the random seeds) is defined once, in `netgeom/`, so that every script measures the same thing
-in the same way.
+statistics and the random seeds) is defined once, in `netgeom/`.
 
 The earlier versions of all files remain in the Git history, for example:
 
@@ -15,25 +14,24 @@ git checkout 728f888 -- "Real World Data (citation)/citation_subsamples"     # t
 
 ## Analytical changes
 
-These change what is computed, not only how. Results of version 0 and version 1 are therefore not directly
-comparable.
+These change what is computed, not only how, so results of the two versions are not directly comparable.
 
 ### 1. Corrected hyperbolic network generator (`1.0.2 Hyperbolic/PSO-N100.py`, `PSO-N1000.py`)
 
-| | Version 0 | Version 1 | Effect |
+| | January 2026 | Version 0.9 | Effect |
 |---|---|---|---|
-| Radial coordinates | `r = β·T_total + (1 − β)·t_birth` with random birth times and `T_total = N`: radii grow linearly with time and reach values of order N | `r_i = β·2 ln i + (1 − β)·2 ln N` for birth order i: the PSO profile with popularity fading | version 0 graphs had mean degree 0.45–1.92 instead of 4–8 and 80–90 % isolated nodes |
+| Radial coordinates | `r = β·T_total + (1 − β)·t_birth` with random birth times and `T_total = N`: radii grow linearly with time and reach values of order N | `r_i = β·2 ln i + (1 − β)·2 ln N` for birth order i: the PSO profile with popularity fading | the January 2026 graphs had mean degree 0.45–1.92 instead of 4–8 and 80–90 % isolated nodes |
 | Exponent β | `β = 1 − 2/(γ − 1)`, and β = 0 for γ ≤ 2 (β = −1/3 at γ = 2.5; β = 0 at both γ = 2 and γ = 3) | `β = 1/(γ − 1)` (γ = 1 + 1/β) | the γ = 2 and γ = 3 slices were the same model |
 | Mean degree k | stored but not used | disk radius R calibrated so that the expected mean degree equals k | the k = 4 and k = 8 slices were the same model as the reference |
 | Hyperbolic distance | exact (N100), large-radius approximation (N1000) | exact everywhere | — |
 | Parameters, ensemble size | N100: 30 networks per slice; N1000: a separate grid around (1000, 0.4, 8, 2.7) | 200 networks per slice (1000 at the reference); N = 1000 at the reference parameters (finite-size check) | see 4 |
 
 `PSO-N1000-Optimized.py` held a second implementation of the N = 1000 model. It is now a documented entry point
-that runs `PSO-N1000.py`, which imports the model class from `PSO-N100.py`: one model, one implementation.
+that runs `PSO-N1000.py`, which imports the model class from `PSO-N100.py`.
 
 ### 2. Standardized observable panel (all networks)
 
-| | Version 0 | Version 1 |
+| | January 2026 | Version 0.9 |
 |---|---|---|
 | Definitions | different code, and partly different definitions, for the hyperbolic slices, citation, e-mail and Twitch | one module (`netgeom/observables.py`), the same 15 observables for every network, measured on the largest connected component |
 | Coordinate-based observables | `radial_strat`, `boundary_crowd` read the hidden node coordinates (and in fact randomly sampled birth radii) | removed: a real network has no known coordinates; every observable is a function of the graph alone |
@@ -44,7 +42,7 @@ that runs `PSO-N1000.py`, which imports the model class from `PSO-N100.py`: one 
 
 ### 3. Breadth-first subsampling of the empirical networks (replaces k-core sampling)
 
-| | Version 0 | Version 1 |
+| | January 2026 | Version 0.9 |
 |---|---|---|
 | Citation, e-mail | restrict the network to its 5-core, then breadth-first samples of 3000 nodes inside the core | breadth-first samples of 3000 nodes from the whole largest connected component |
 | Twitch | 3000 nodes drawn uniformly at random; largest component kept if ≥ 90 % of the nodes | as above |
@@ -60,7 +58,7 @@ three datasets makes them comparable with each other. The overlap between subsam
 ### 4. Ensemble size, uncertainty and baselines
 
 - 200 realizations per ensemble instead of 30 (synthetic) or 20 (empirical), with p = 15 observables. Smaller
-  ensembles inflate λ₁/p; `1.3 Validation/convergence.py` measures by how much (about 11 % at M = 30).
+  ensembles inflate λ₁/p; `1.3 Validation/convergence.py` measures by how much.
 - λ₁/p with a BCa bootstrap 95 % interval and a column-shuffle null (`1.3 Validation/spectral_analysis.py`).
 - Every comparison between slices is judged against the difference between two ensembles with identical
   parameters, instead of fixed thresholds (0.15, 0.2, 0.7, 0.85) (`1.2 Hyperbolic/N100/*`, `1.3 Validation/stability.py`).
@@ -69,11 +67,10 @@ three datasets makes them comparable with each other. The overlap between subsam
 
 - `1.0.3 Null Models/er_null.py`, `dp_null.py`: an Erdős–Rényi graph with the same number of nodes and edges, and a
   degree-preserving randomization (10 double-edge swaps per edge), for every network in the study.
-- `1.0.1 Euclidean/Waxman100.py` (empty in version 0): the Waxman model at the same sizes and mean degrees, with three
+- `1.0.1 Euclidean/Waxman100.py` (previously empty): the Waxman model at the same sizes and mean degrees, with three
   distance scales; analysed by the same scripts (`1.1 Euclidean/N100/`).
-- `verify-signatures.py`, `interpretation.py` and `global-check.py` now report whether the nulls reproduce the
-  leading mode. In the final run they do for 17 of the 18 configurations, so a concentrated leading mode is not by
-  itself evidence for a geometry.
+- `verify-signatures.py`, `interpretation.py` and `global-check.py` report whether the nulls reproduce the
+  leading mode.
 
 ## Corrections of errors in the code
 
@@ -87,23 +84,21 @@ three datasets makes them comparable with each other. The overlap between subsam
 
 ## Interpretations that no longer hold
 
-The README of version 0 explained eigenvalue and SVD non-convergence and the need for regularization as "a signature
+The January 2026 README explained eigenvalue and SVD non-convergence and the need for regularization as "a signature
 of strong geometric constraint". A correlation matrix is symmetric and positive semi-definite, and its eigenvalues
 always converge; near-zero eigenvalues mean that some observables are nearly linear combinations of others, which
 is a property of the observable set. The verdict "robust hyperbolic collective signature detected" and the list of
 signature observables were obtained with the generator errors above and without null models; they are superseded
-by the results summarized in `README.md`.
+by the corrected analysis.
 
 ## Scope
 
-- `Real World Data (twitter)/twitter_combined.txt` is not used by any script and is outside the scope of the current
-  analysis. It is left unchanged.
-- The Twitch edge list is not stored in the repository; `data_download.sh` fetches it from SNAP and verifies its
-  checksum, together with the two stored SNAP files.
+`Real World Data (twitter)/twitter_combined.txt` is not used by any script and is outside the scope of the current
+analysis. It is left unchanged.
 
 ## Repository additions
 
 `netgeom/` (shared definitions), `config/experiment.yaml` (every parameter and the master seed), `tests/`,
 `1.0.3 Null Models/`, `1.1 Euclidean/`, `1.3 Validation/` (spectra, checks, checksums), `2.0 Figures/` (individual
 panels, assembled figures, source data), `run_all.sh`, `data_download.sh`, `environment.yml`, `docs/`, and draft
-`CITATION.cff` and `.zenodo.json` (authors, licence and DOI to be confirmed before any release).
+citation metadata (`CITATION.cff`, `.zenodo.json`). How to run them: [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md).
