@@ -72,7 +72,8 @@ def print_folder_report(r, c):
 
 def print_global_verdict(results):
     n = len(results)
-    drift = int((results.correlations != "within sampling noise").sum())
+    drift_clear = int((results.correlations == "clear shift").sum())
+    drift_marginal = int((results.correlations == "marginal").sum())
     clear = results.loc[results.leading_mode == "clear shift", "variation"].tolist()
     marginal = results.loc[results.leading_mode == "marginal", "variation"].tolist()
 
@@ -82,7 +83,8 @@ def print_global_verdict(results):
     print("\n" + "#" * 80)
     print("GLOBAL SUMMARY")
     print("#" * 80)
-    print(f"Pairwise correlations change beyond sampling noise in {drift} of {n} variations.")
+    print(f"Pairwise correlations (D): clear change in {drift_clear} of {n} variations, marginal in {drift_marginal}, "
+          f"within sampling noise in {n - drift_clear - drift_marginal}.")
     print(f"Leading mode: clear shift in {len(clear)} ({', '.join(clear) or 'none'}), "
           f"marginal in {len(marginal)} ({', '.join(marginal) or 'none'}), "
           f"within sampling noise in {n - len(clear) - len(marginal)}.")

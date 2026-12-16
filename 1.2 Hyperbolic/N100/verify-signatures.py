@@ -146,10 +146,11 @@ print("\n==================== CLAIM VERIFICATION ({}) ====================\n".fo
 
 print("1. Pairwise correlation change (D, RMS over observable pairs):")
 q99 = np.quantile(rms_base, 0.99)
-for _, r in res.iterrows():
-    print(f"   {r.variation:<10} D = {r.D:.3f}  {'beyond' if r.D > q99 else 'within'} sampling noise")
+drift_labels = [slices.classify_shift(d, rms_base, lower_is_shift=False) for d in res.D]
+for (_, r), (frac, label) in zip(res.iterrows(), drift_labels):
+    print(f"   {r.variation:<10} D = {r.D:.3f}  ({100 * frac:.1f} % of same-parameter pairs higher: {label})")
 print(f"   same-parameter D: median {np.median(rms_base):.3f}, 99th percentile {q99:.3f}")
-n_change = int((res.D > q99).sum())
+n_change = sum(label == "clear shift" for _, label in drift_labels)
 print()
 
 print("2. Concentration of variance in the leading mode (lambda_1/p, 95 % CI):")
@@ -186,7 +187,7 @@ for k in ("er", "dp"):
 print()
 
 print("==================== FINAL VERDICT ====================\n")
-print(f"Correlations change beyond sampling noise in {n_change} of {len(res)} variations; "
+print(f"Correlations change clearly beyond sampling noise (< 1 % of same-parameter pairs higher) in {n_change} of {len(res)} variations; "
       f"the leading mode shifts clearly in {n_shift}.")
 if reproduced:
     print(f"The {' and '.join(reproduced)} null(s) reproduce the concentration or direction of the leading mode,")
