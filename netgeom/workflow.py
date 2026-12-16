@@ -27,7 +27,9 @@ def record_generation(name: str, graphs: list, info: dict | None = None) -> None
     """One row per ensemble: model parameters, calibrated R or q, realized mean degree.
     The file is sorted and contains no timings, so it is identical between runs."""
     e = by_name(name)
-    log = pd.read_csv(GENERATION_LOG).set_index("ensemble") if GENERATION_LOG.exists() else pd.DataFrame()
+    # round_trip: every script re-reads and rewrites the log, so floats must survive a read/write cycle exactly
+    log = (pd.read_csv(GENERATION_LOG, float_precision="round_trip").set_index("ensemble")
+           if GENERATION_LOG.exists() else pd.DataFrame())
     deg = np.array([2 * G.number_of_edges() / G.number_of_nodes() for G in graphs])
     row = {"model": e["model"], "M": len(graphs), **{f"param_{k}": v for k, v in e["params"].items() if k != "file"},
            **(info or {}), "realized_mean_degree": deg.mean(), "realized_mean_degree_sd": deg.std(ddof=1)}
