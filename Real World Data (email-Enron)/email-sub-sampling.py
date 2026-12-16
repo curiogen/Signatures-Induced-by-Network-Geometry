@@ -30,7 +30,7 @@
 #
 # Each subsample represents a finite-size realization of the same
 # underlying communication network. Neighbouring subsamples can overlap
-# (quantified in 1.3 Validation/subsample_overlap.py).
+# (quantified in subsample_overlap() in 1.3 Validation/run_validation.py).
 #
 # This ensemble is used downstream to compute observable vectors,
 # correlation matrices, and spectral decompositions, allowing direct

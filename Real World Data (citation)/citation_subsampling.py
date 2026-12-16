@@ -25,7 +25,7 @@
 #   global np.random.seed(42). Nodes are relabelled 0..n-1 in the order of
 #   their original ids, so the result does not depend on set iteration order.
 #
-# Neighbouring subsamples overlap: 1.3 Validation/subsample_overlap.py
+# Neighbouring subsamples overlap: subsample_overlap() in 1.3 Validation/run_validation.py
 # reports how much.
 #
 # Output: citation_subsamples/subsamples.npz (not version-controlled;

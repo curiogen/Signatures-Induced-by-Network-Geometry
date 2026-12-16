@@ -79,7 +79,7 @@ def rms_baseline(model: str, repeats: int = 500) -> np.ndarray:
 
 def stability_tables(model: str) -> tuple[pd.DataFrame, np.ndarray]:
     """Leading-eigenvector |cos| of each variation vs the reference (from
-    1.3 Validation/stability.py) and the same-parameter baseline values."""
+    stability() in 1.3 Validation/run_validation.py) and the same-parameter baseline values."""
     s = pd.read_csv(VALIDATION / "stability.csv")
     b = pd.read_csv(VALIDATION / "stability_baseline.csv")
     return s[s.model == model].reset_index(drop=True), b[b.model == model]["cos_v1"].to_numpy()

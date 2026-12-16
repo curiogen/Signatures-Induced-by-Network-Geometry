@@ -5,7 +5,7 @@
 #      (D against the same-parameter baseline, from comparisions.py)
 #   2. Does the leading collective mode change?
 #      (|cos| between leading eigenvectors against the same-parameter
-#       baseline, from 1.3 Validation/stability.py)
+#       baseline, from stability() in 1.3 Validation/run_validation.py)
 #
 # CHANGES IN VERSION 1:
 # - The fixed thresholds of the earlier version (|Δρ| < 0.15 for "stable",

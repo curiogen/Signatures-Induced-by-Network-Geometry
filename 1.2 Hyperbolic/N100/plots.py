@@ -70,7 +70,7 @@
 # That alone does not make the dominant observables a geometric signature:
 # random graphs with the same size and degree sequence (the Erdos-Renyi and
 # degree-preserving nulls) can show the same organization. Whether they do is
-# tested in 1.3 Validation (spectral_analysis.py, mode_similarity.py) and
+# tested in 1.3 Validation (spectral_analysis.py, run_validation.py) and
 # reported by interpretation.py and verify-signatures.py.
 #
 # =============================================================================

@@ -7,11 +7,18 @@
 #
 # Run after spectral_analysis.py and run_validation.py; it recomputes nothing.
 
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
 import yaml
 import pandas as pd
 
-from validation_common import CFG, ROOT, SPECTRA, VALIDATION
-from netgeom.design import GENERATION_LOG, observables_path
+from netgeom.design import GENERATION_LOG, SPECTRA, VALIDATION, load_config, observables_path  # noqa: E402
+
+CFG = load_config()
 
 
 def f3(x):

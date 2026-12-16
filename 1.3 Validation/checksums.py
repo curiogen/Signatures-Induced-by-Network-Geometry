@@ -4,8 +4,9 @@
 # analysis reproduced exactly.
 
 import hashlib
+from pathlib import Path
 
-from validation_common import ROOT
+ROOT = Path(__file__).resolve().parents[1]
 
 PATTERNS = ["1.0 Generating Networks/**/*.csv", "Real World Data */*_ensemble/*.csv",
             "1.3 Validation/results/spectra/*", "1.3 Validation/results/validation/*.csv"]

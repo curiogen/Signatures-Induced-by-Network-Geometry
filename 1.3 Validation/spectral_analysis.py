@@ -23,14 +23,21 @@
 #   correlations.csv  ensemble, observable_a, observable_b, r
 
 import json
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
 
 import numpy as np
 import pandas as pd
 
-from validation_common import CFG, SPECTRA, sp
-from netgeom.design import ensembles, observables_path
-from netgeom.observables import OBSERVABLES
-from netgeom.seeds import spectral_rng
+from netgeom import spectral as sp                                  # noqa: E402
+from netgeom.design import SPECTRA, ensembles, load_config, observables_path  # noqa: E402
+from netgeom.observables import OBSERVABLES                         # noqa: E402
+from netgeom.seeds import spectral_rng                              # noqa: E402
+
+CFG = load_config()
 
 MAX_MISSING = 0.05     # a column missing in more than 5 % of realizations is dropped
 
