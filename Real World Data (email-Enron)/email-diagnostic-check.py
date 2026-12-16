@@ -57,8 +57,9 @@ import pandas as pd
 from pathlib import Path
 from scipy.stats import zscore
 
-INPUT_FILE = Path("email_ensemble/email_numeric_observables.csv")
-OUTDIR = Path("email_diagnostics")
+BASE = Path(__file__).parent
+INPUT_FILE = BASE / "email_ensemble" / "email_numeric_observables.csv"
+OUTDIR = BASE / "email_diagnostics"
 OUTDIR.mkdir(exist_ok=True)
 
 
@@ -82,7 +83,7 @@ def realization_outliers(df, z_thresh=3.0):
 
 def main():
     df = pd.read_csv(INPUT_FILE)
-    df = df.drop(columns=["realization_id"], errors="ignore")
+    df = df.drop(columns=["realization", "lcc_fraction"], errors="ignore")
     df = df.dropna(axis=1, how="all")
 
     cv = coefficient_of_variation(df)

@@ -7,109 +7,74 @@
 # almost always produces disconnected or weakly connected subgraphs,
 # which makes ensemble-based analysis unstable and unreliable.
 #
-# To avoid this, we adopt a two-stage subsampling strategy designed
-# to guarantee connectivity while preserving the network’s internal
-# geometry:
-#
-# (1) k-core restriction
-#     We first extract a k-core of the original network. The k-core
-#     isolates the structurally active backbone of the graph, removing
-#     peripheral nodes that do not participate in sustained interaction.
-#     This step is necessary to ensure that large connected samples
-#     exist at all.
-#
-# (2) Connected growth sampling
-#     From the k-core, each subsample is constructed by a randomized
-#     breadth-first expansion starting from a randomly chosen seed
-#     node. Nodes are added only through existing edges until the
-#     target size is reached.
+# Each subsample is therefore constructed by a randomized breadth-first
+# expansion starting from a uniformly chosen seed node of the largest
+# connected component. Nodes are added only through existing edges until
+# the target size is reached.
 #
 #     This guarantees:
 #       - exact connectivity of every subsample,
 #       - fixed sample size across realizations,
 #       - bounded runtime with no rejection loops.
 #
+# CHANGE IN VERSION 1 (an analytical change, not a refactoring):
+# The earlier version first restricted the network to its 5-core and grew
+# the samples inside the core. The k-core removes all nodes of degree < 5
+# and their links, so the subsamples no longer represent the network:
+# degrees, clustering and path lengths are shifted, and in a way that none
+# of the synthetic ensembles shares. The breadth-first expansion now runs
+# on the whole largest component, the same procedure for all datasets.
+# In addition: 200 realizations (the synthetic ensemble size M) instead of
+# 20, and one random stream per realization (netgeom/seeds.py) instead of
+# the global seed 42.
+#
 # Each subsample represents a finite-size realization of the same
-# underlying communication geometry. Variability across realizations
-# reflects sampling noise rather than structural fragmentation.
+# underlying communication network. Neighbouring subsamples can overlap
+# (quantified in 1.3 Validation/subsample_overlap.py).
 #
 # This ensemble is used downstream to compute observable vectors,
 # correlation matrices, and spectral decompositions, allowing direct
-# comparison with Twitch and synthetic hyperbolic ensembles under a
-# consistent statistical framework.
+# comparison with the Twitch and citation data and with the synthetic
+# ensembles under a consistent statistical framework.
+#
+# Output: email_subsamples/subsamples.npz (not version-controlled)
 # ================================================================
 
-
-import numpy as np
-import networkx as nx
+import sys
 from pathlib import Path
-from collections import deque
 
-RANDOM_SEED = 42
-np.random.seed(RANDOM_SEED)
+ROOT = next(p for p in Path(__file__).resolve().parents if (p / "netgeom").is_dir())
+sys.path.insert(0, str(ROOT))
 
-N_SUBSAMPLE = 3000
-N_REALIZATIONS = 20
-MIN_CORE_K = 5
+from netgeom.design import by_name, networks_path              # noqa: E402
+from netgeom.empirical import bfs_subsample, load_edgelist     # noqa: E402
+from netgeom.seeds import realization_rngs                     # noqa: E402
+from netgeom.storage import save_graphs                        # noqa: E402
+from netgeom.workflow import record_generation                 # noqa: E402
 
-
-def load_network(path):
-    G = nx.read_edgelist(path, nodetype=int)
-    G = G.to_undirected()
-    if not nx.is_connected(G):
-        G = G.subgraph(max(nx.connected_components(G), key=len)).copy()
-    return G
+ENSEMBLE = "empirical_email"
 
 
-def extract_sampling_core(G, k):
-    core = nx.k_core(G, k)
-    if core.number_of_nodes() < N_SUBSAMPLE:
-        raise RuntimeError("k-core too small")
-    return core
-
-
-def connected_core_sample(G, n):
-    start = np.random.choice(list(G.nodes()))
-    visited = {start}
-    queue = deque([start])
-
-    while queue and len(visited) < n:
-        v = queue.popleft()
-        neighbors = list(G.neighbors(v))
-        np.random.shuffle(neighbors)
-        for u in neighbors:
-            if u not in visited:
-                visited.add(u)
-                queue.append(u)
-                if len(visited) == n:
-                    break
-
-    if len(visited) < n:
-        raise RuntimeError("Failed to reach target size")
-
-    return G.subgraph(visited).copy()
-
-
-def generate_subsamples(G, n_nodes, n_realizations):
-    return [connected_core_sample(G, n_nodes) for _ in range(n_realizations)]
+def generate_subsamples(G, n_nodes, n_realizations, ensemble_id):
+    """Connected breadth-first subsamples; realization i uses its own random stream."""
+    return [bfs_subsample(G, n_nodes, realization_rngs(ensemble_id, i)[0]) for i in range(n_realizations)]
 
 
 def main():
-    base = Path(__file__).parent
-    edges_file = base / "email-Enron.txt"
+    e = by_name(ENSEMBLE)
+    N_SUBSAMPLE = e["params"]["n"]          # 3000
+    N_REALIZATIONS = e["M"]                 # 200
 
-    G = load_network(edges_file)
-    G_core = extract_sampling_core(G, MIN_CORE_K)
+    G = load_edgelist(ROOT / e["params"]["file"])
 
-    subsamples = generate_subsamples(G_core, N_SUBSAMPLE, N_REALIZATIONS)
+    subsamples = generate_subsamples(G, N_SUBSAMPLE, N_REALIZATIONS, e["id"])
 
-    outdir = base / "email_subsamples"
-    outdir.mkdir(exist_ok=True)
+    out = networks_path(ENSEMBLE)
+    out.parent.mkdir(exist_ok=True)
+    save_graphs(out, subsamples)
+    record_generation(ENSEMBLE, subsamples)
 
-    for i, H in enumerate(subsamples):
-        nx.write_edgelist(H, outdir / f"subsample_{i}.edgelist", data=False)
-
-    print(len(subsamples), "connected k-core realizations saved")
+    print(len(subsamples), "connected realizations saved")
 
 
 if __name__ == "__main__":

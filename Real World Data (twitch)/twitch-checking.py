@@ -27,8 +27,9 @@ import numpy as np
 import pandas as pd
 from pathlib import Path
 
-CORR_PATH = Path("correlations") / "corr_twitch.csv"
-OUT_DIR = Path("twitch_spectral_analysis")
+BASE = Path(__file__).parent
+CORR_PATH = BASE / "correlations" / "corr_twitch.csv"
+OUT_DIR = BASE / "twitch_spectral_analysis"
 OUT_DIR.mkdir(exist_ok=True)
 
 corr_df = pd.read_csv(CORR_PATH, index_col=0)

@@ -1,10 +1,15 @@
+# Diagnostics of the citation ensemble: variability of each observable,
+# spread of the pairwise correlations and outlying subsamples.
+# Version 1: paths relative to this folder; only the shared observables enter.
+
 import numpy as np
 import pandas as pd
 from pathlib import Path
 from scipy.stats import zscore
 
-INPUT_FILE = Path("citation_ensemble/citation_numeric_observables.csv")
-OUTDIR = Path("citation_diagnostics")
+base = Path(__file__).parent
+INPUT_FILE = base / "citation_ensemble" / "citation_numeric_observables.csv"
+OUTDIR = base / "citation_diagnostics"
 OUTDIR.mkdir(exist_ok=True)
 
 
@@ -28,7 +33,7 @@ def realization_outliers(df, z_thresh=3.0):
 
 def main():
     df = pd.read_csv(INPUT_FILE)
-    df = df.drop(columns=["realization_id"], errors="ignore")
+    df = df.drop(columns=["realization", "lcc_fraction"], errors="ignore")
     df = df.dropna(axis=1, how="all")
 
     cv = coefficient_of_variation(df)

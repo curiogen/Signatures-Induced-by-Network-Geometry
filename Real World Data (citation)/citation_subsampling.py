@@ -1,63 +1,64 @@
-import numpy as np
-import networkx as nx
+# ================================================================
+# Connected subsamples of the citation network
+# ================================================================
+#
+# The observables are compared across ensembles of networks of a few
+# thousand nodes, so the 34,401-node citation network is analysed through
+# an ensemble of connected subsamples of n = 3000 nodes.
+#
+# Each subsample is grown by a randomized breadth-first expansion from a
+# uniformly random start node in the largest connected component:
+# neighbours are visited in random order and nodes are added only through
+# existing edges until n nodes are reached. The subsample is the subgraph
+# induced by these nodes, so it is connected and has exactly n nodes.
+#
+# CHANGE IN VERSION 1 (an analytical change, not a refactoring):
+# - The earlier version first restricted the network to its 5-core and
+#   drew the breadth-first samples from the core. That removes every node of
+#   degree < 5 and the links to it, which shifts degree, clustering and path
+#   statistics in a way no synthetic ensemble shares. The samples are now
+#   drawn from the whole largest component, the same procedure for all three
+#   datasets.
+# - 200 subsamples instead of 20, the same ensemble size M as the synthetic
+#   networks, so that finite-M effects on the spectrum are comparable.
+# - Subsample i uses its own random stream (netgeom/seeds.py) instead of the
+#   global np.random.seed(42). Nodes are relabelled 0..n-1 in the order of
+#   their original ids, so the result does not depend on set iteration order.
+#
+# Neighbouring subsamples overlap: 1.3 Validation/subsample_overlap.py
+# reports how much.
+#
+# Output: citation_subsamples/subsamples.npz (not version-controlled;
+#         rerun this script to recreate it)
+# ================================================================
+
+import sys
 from pathlib import Path
-from collections import deque
 
-RANDOM_SEED = 42
-np.random.seed(RANDOM_SEED)
+ROOT = next(p for p in Path(__file__).resolve().parents if (p / "netgeom").is_dir())
+sys.path.insert(0, str(ROOT))
 
-N_SUBSAMPLE = 3000
-N_REALIZATIONS = 20
-MIN_CORE_K = 5
+from netgeom.design import by_name, networks_path              # noqa: E402
+from netgeom.empirical import bfs_subsample, load_edgelist     # noqa: E402
+from netgeom.seeds import realization_rngs                     # noqa: E402
+from netgeom.storage import save_graphs                        # noqa: E402
+from netgeom.workflow import record_generation                 # noqa: E402
 
+ENSEMBLE = "empirical_citation"
+e = by_name(ENSEMBLE)
+N_SUBSAMPLE = e["params"]["n"]          # 3000
+N_REALIZATIONS = e["M"]                 # 200
 
-def load_network(path):
-    G = nx.read_edgelist(path, nodetype=int)
-    G = G.to_undirected()
+G = load_edgelist(ROOT / e["params"]["file"])
 
-    G.remove_edges_from(nx.selfloop_edges(G))
-
-    if not nx.is_connected(G):
-        G = G.subgraph(max(nx.connected_components(G), key=len)).copy()
-
-    return G
-
-
-def extract_core(G, k):
-    core = nx.k_core(G, k)
-    if core.number_of_nodes() < N_SUBSAMPLE:
-        raise RuntimeError("k-core too small")
-    return core
-
-
-def connected_sample(G, n):
-    start = np.random.choice(list(G.nodes()))
-    visited = {start}
-    queue = deque([start])
-
-    while queue and len(visited) < n:
-        v = queue.popleft()
-        nbrs = list(G.neighbors(v))
-        np.random.shuffle(nbrs)
-        for u in nbrs:
-            if u not in visited:
-                visited.add(u)
-                queue.append(u)
-                if len(visited) == n:
-                    break
-
-    return G.subgraph(visited).copy()
-
-
-base = Path(__file__).parent
-G = load_network(base / "cit-HepPh.txt")
-G = extract_core(G, MIN_CORE_K)
-
-outdir = base / "citation_subsamples"
-outdir.mkdir(exist_ok=True)
-
+subsamples = []
 for i in range(N_REALIZATIONS):
-    H = connected_sample(G, N_SUBSAMPLE)
-    nx.write_edgelist(H, outdir / f"subsample_{i}.edgelist", data=False)
+    rng = realization_rngs(e["id"], i)[0]
+    subsamples.append(bfs_subsample(G, N_SUBSAMPLE, rng))
+
+out = networks_path(ENSEMBLE)
+out.parent.mkdir(exist_ok=True)
+save_graphs(out, subsamples)
+record_generation(ENSEMBLE, subsamples)
 
 print("Saved", N_REALIZATIONS, "citation subsamples")

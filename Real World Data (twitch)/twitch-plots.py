@@ -2,7 +2,9 @@
 # WHAT THIS SCRIPT DOES
 #
 # This script visualizes and compares the collective correlation structure of
-# real-world Twitch networks against hyperbolic synthetic network ensembles.
+# the Twitch subsamples against every other correlation matrix in correlations/
+# (version 1: the Erdos-Renyi and degree-preserving nulls of the same
+# subsamples; the comparison with the synthetic ensembles is in global-check.py).
 #
 # The goal is to move from raw correlation matrices to a geometric interpretation
 # of structure using the "cloud" analogy:
@@ -14,7 +16,7 @@
 #
 # This script generates four plots:
 #
-# 1. Eigenvalue spectrum (log-scale) for Twitch vs hyperbolic ensembles.
+# 1. Eigenvalue spectrum (log-scale) for Twitch vs the other matrices.
 # 2. Cumulative variance explained by eigenmodes.
 # 3. Stability of the leading eigenvector (cosine similarity).
 # 4. Observable contributions to the leading collective mode.
@@ -25,12 +27,15 @@
 import os
 import numpy as np
 import pandas as pd
+import matplotlib
+matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-CORR_DIR = "correlations"
+BASE = os.path.dirname(os.path.abspath(__file__))
+CORR_DIR = os.path.join(BASE, "correlations")
 TWITCH_FILE = "corr_twitch.csv"
 
-PLOTS_DIR = "plots"
+PLOTS_DIR = os.path.join(BASE, "plots")
 os.makedirs(PLOTS_DIR, exist_ok=True)
 
 def load_corr(path):
@@ -53,7 +58,7 @@ spectra = {}
 eigenvectors = {}
 labels = None
 
-for fname in os.listdir(CORR_DIR):
+for fname in sorted(os.listdir(CORR_DIR)):
     if not fname.endswith(".csv"):
         continue
     C, labs = load_corr(os.path.join(CORR_DIR, fname))
