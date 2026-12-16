@@ -35,7 +35,7 @@ import pandas as pd
 from netgeom import spectral as sp                                  # noqa: E402
 from netgeom.design import SPECTRA, ensembles, load_config, observables_path  # noqa: E402
 from netgeom.observables import OBSERVABLES                         # noqa: E402
-from netgeom.seeds import spectral_rng                              # noqa: E402
+from netgeom.design import spectral_rng                              # noqa: E402
 
 CFG = load_config()
 

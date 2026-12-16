@@ -7,7 +7,7 @@
 #       (Maslov & Sneppen 2002); every node keeps its degree
 #
 # Null realization i of ensemble e uses the second (er) or third (dp) stream of
-# SeedSequence([seed, e.id, i]) (netgeom/seeds.py).
+# SeedSequence([seed, e.id, i]) (netgeom/design.py).
 #
 # Output: 1.0.3 Null Models/<er|dp>/<source ensemble>/
 #         networks.npz, observables.csv, correlation_matrix.csv
@@ -21,8 +21,8 @@ sys.path.insert(0, str(ROOT))
 
 from netgeom import models                                                   # noqa: E402
 from netgeom.design import ensembles, load_config, networks_path            # noqa: E402
-from netgeom.seeds import realization_rngs                                   # noqa: E402
-from netgeom.storage import load_graphs, save_graphs                         # noqa: E402
+from netgeom.design import realization_rngs                                   # noqa: E402
+from netgeom.workflow import load_graphs, save_graphs                         # noqa: E402
 from netgeom.workflow import measure_ensemble, record_generation, write_correlation  # noqa: E402
 
 CFG = load_config()

@@ -28,7 +28,7 @@ sys.path.insert(0, str(ROOT))
 from netgeom import spectral as sp                                          # noqa: E402
 from netgeom.design import SPECTRA, VALIDATION, ensembles, load_config, observables_path  # noqa: E402
 from netgeom.empirical import bfs_nodes, load_edgelist                      # noqa: E402
-from netgeom.seeds import realization_rngs, validation_rng                  # noqa: E402
+from netgeom.design import realization_rngs, validation_rng                  # noqa: E402
 
 CFG = load_config()
 M = CFG["ensemble_size"]

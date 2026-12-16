@@ -17,7 +17,7 @@ import pytest
 from netgeom import models
 from netgeom.design import ROOT, VALIDATION, by_name, observables_path
 from netgeom.observables import OBSERVABLES, compute_observables
-from netgeom.seeds import observable_seed, realization_rngs
+from netgeom.design import observable_seed, realization_rngs
 
 CHECKSUMS = VALIDATION.parent / "results_checksums.tsv"
 

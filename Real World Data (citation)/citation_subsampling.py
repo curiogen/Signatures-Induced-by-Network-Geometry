@@ -21,7 +21,7 @@
 #   datasets.
 # - 200 subsamples instead of 20, the same ensemble size M as the synthetic
 #   networks, so that finite-M effects on the spectrum are comparable.
-# - Subsample i uses its own random stream (netgeom/seeds.py) instead of the
+# - Subsample i uses its own random stream (netgeom/design.py) instead of the
 #   global np.random.seed(42). Nodes are relabelled 0..n-1 in the order of
 #   their original ids, so the result does not depend on set iteration order.
 #
@@ -40,8 +40,8 @@ sys.path.insert(0, str(ROOT))
 
 from netgeom.design import by_name, networks_path              # noqa: E402
 from netgeom.empirical import bfs_subsample, load_edgelist     # noqa: E402
-from netgeom.seeds import realization_rngs                     # noqa: E402
-from netgeom.storage import save_graphs                        # noqa: E402
+from netgeom.design import realization_rngs                     # noqa: E402
+from netgeom.workflow import save_graphs                        # noqa: E402
 from netgeom.workflow import record_generation                 # noqa: E402
 
 ENSEMBLE = "empirical_citation"

@@ -48,8 +48,8 @@ sys.path.insert(0, str(ROOT))
 
 from netgeom import models                                                   # noqa: E402
 from netgeom.design import ensembles, networks_path                         # noqa: E402
-from netgeom.seeds import realization_rngs                                   # noqa: E402
-from netgeom.storage import save_graphs                                      # noqa: E402
+from netgeom.design import realization_rngs                                   # noqa: E402
+from netgeom.workflow import save_graphs                                      # noqa: E402
 from netgeom.workflow import measure_ensemble, record_generation, write_correlation  # noqa: E402
 
 

@@ -41,7 +41,7 @@ _PSO = _generator_module("1.0 Generating Networks/1.0.2 Hyperbolic/PSO-N100.py",
 _WAXMAN = _generator_module("1.0 Generating Networks/1.0.1 Euclidean/Waxman100.py", "waxman100")
 from netgeom.design import GENERATION_LOG, SPECTRA, VALIDATION, by_name, load_config, networks_path, observables_path  # noqa: E402
 from netgeom.observables import LABELS  # noqa: E402
-from netgeom.storage import load_graphs  # noqa: E402
+from netgeom.workflow import load_graphs  # noqa: E402
 
 CFG = load_config()
 M = CFG["ensemble_size"]
@@ -121,7 +121,7 @@ def _heat(ax, C, labels, show_labels=True, vmax=1.0):
 
 # =========================================================================== Figure 1: workflow
 def _rngs(name: str, i: int):
-    """The random streams [network, er, dp] of realization i, as in netgeom/seeds.py (realization_rngs)."""
+    """The random streams [network, er, dp] of realization i, as in netgeom/design.py (realization_rngs)."""
     return [np.random.default_rng(s) for s in np.random.SeedSequence([CFG["seed"], by_name(name)["id"], i]).spawn(3)]
 
 

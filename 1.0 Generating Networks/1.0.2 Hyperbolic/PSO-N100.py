@@ -59,7 +59,7 @@
 #   * correlation_matrix.csv  correlation matrix between observables
 #
 # Reproducibility:
-# - Realization i of a slice has its own random stream (netgeom/seeds.py), so
+# - Realization i of a slice has its own random stream (netgeom/design.py), so
 #   each network can be regenerated on its own.
 
 import sys
@@ -74,8 +74,8 @@ sys.path.insert(0, str(ROOT))
 
 from netgeom import models                                                   # noqa: E402
 from netgeom.design import ensembles, load_config, networks_path            # noqa: E402
-from netgeom.seeds import realization_rngs                                   # noqa: E402
-from netgeom.storage import save_graphs                                      # noqa: E402
+from netgeom.design import realization_rngs                                   # noqa: E402
+from netgeom.workflow import save_graphs                                      # noqa: E402
 from netgeom.workflow import measure_ensemble, record_generation, write_correlation  # noqa: E402
 
 CFG = load_config()
@@ -131,7 +131,7 @@ class PSOInspiredHyperbolicGraph:
         3. Link every pair with the Fermi–Dirac probability of their distance.
 
         Parameters:
-        - rng: numpy random Generator of this realization (netgeom/seeds.py)
+        - rng: numpy random Generator of this realization (netgeom/design.py)
 
         Returns:
         - G: NetworkX graph

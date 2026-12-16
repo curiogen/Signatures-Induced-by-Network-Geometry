@@ -25,7 +25,7 @@
 # of the synthetic ensembles shares. The breadth-first expansion now runs
 # on the whole largest component, the same procedure for all datasets.
 # In addition: 200 realizations (the synthetic ensemble size M) instead of
-# 20, and one random stream per realization (netgeom/seeds.py) instead of
+# 20, and one random stream per realization (netgeom/design.py) instead of
 # the global seed 42.
 #
 # Each subsample represents a finite-size realization of the same
@@ -48,8 +48,8 @@ sys.path.insert(0, str(ROOT))
 
 from netgeom.design import by_name, networks_path              # noqa: E402
 from netgeom.empirical import bfs_subsample, load_edgelist     # noqa: E402
-from netgeom.seeds import realization_rngs                     # noqa: E402
-from netgeom.storage import save_graphs                        # noqa: E402
+from netgeom.design import realization_rngs                     # noqa: E402
+from netgeom.workflow import save_graphs                        # noqa: E402
 from netgeom.workflow import record_generation                 # noqa: E402
 
 ENSEMBLE = "empirical_email"
