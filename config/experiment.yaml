@@ -1,0 +1,47 @@
+# All parameters of the study. Scripts read this file; nothing is hard-coded.
+
+seed: 20260101                 # master seed; every network gets its own stream from it
+
+ensemble_size: 200             # realizations per synthetic configuration (M)
+
+# Hyperbolic (PSO) model: reference point and one-at-a-time variations.
+# Grid follows the original study design.
+hyperbolic:
+  reference: {N: 100, T: 0.5, k: 6, gamma: 2.5}
+  vary:
+    N: [50, 200]
+    T: [0.3, 0.7]
+    k: [4, 8]
+    gamma: [2.0, 3.0]
+
+# Euclidean Waxman model at the same sizes and mean degrees.
+# alpha sets the distance scale of linking (smaller = more local).
+waxman:
+  alpha: 0.2                   # reference; every N and k in the grid is reachable with link prefactor q <= 1
+  vary_alpha: [0.1, 0.3]       # alpha = 0.1 (most local) is feasible at N = 100
+
+# Null models built from each hyperbolic realization (and each empirical subsample)
+nulls:
+  swaps_per_edge: 10           # double-edge swaps per edge for the degree-preserving null
+
+# Larger networks at the reference parameters (finite-size check)
+size_check: {N: 1000, M: 200}
+
+# Ensemble-size convergence: reference ensembles of this size are subsampled
+convergence:
+  M_large: 1000
+  M_values: [10, 20, 30, 50, 100, 200, 500]
+  repeats: 200
+
+empirical:
+  subsample_nodes: 3000
+  n_subsamples: 200            # same M as the synthetic ensembles, so finite-M bias is comparable
+  datasets:
+    citation: {file: "Real World Data (citation)/cit-HepPh.txt", name: "arXiv HEP-PH citations"}
+    email:    {file: "Real World Data (email-Enron)/email-Enron.txt", name: "Enron e-mail"}
+    twitch:   {file: "Real World Data (twitch)/twitch/DE/musae_DE_edges.csv", name: "Twitch DE friendships"}
+
+statistics:
+  bootstrap: 2000              # BCa bootstrap resamples over realizations
+  permutations: 1000           # column-shuffle null
+  redundancy_threshold: 0.9    # |r| above which two observables are merged into a group
