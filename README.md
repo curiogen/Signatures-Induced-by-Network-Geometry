@@ -11,7 +11,8 @@ Geometry?*, is kept in a separate repository (Beyond-Local-Statistics).
   (Princess Margaret Cancer Centre, University Health Network, Toronto, Canada; corresponding author). Conducted
   independently through the CurioGen research mentorship initiative; affiliations are for identification only.
   Citation metadata: [`CITATION.cff`](CITATION.cff) (generated from the article repository's `_authors.yml`).
-- **Version**: 1.0.0 (draft for review; not yet released)
+- **Version**: 0.9, working draft of the corrected analysis (not yet approved by all authors; Version 1.0.0 will
+  be released after their approval)
 - **Changes from the January 2026 analysis**: [`docs/CHANGES.md`](docs/CHANGES.md)
 
 ## Main findings (version 1)

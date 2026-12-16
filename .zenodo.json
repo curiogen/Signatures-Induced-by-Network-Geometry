@@ -1,8 +1,8 @@
 {
   "title": "Beyond Local Statistics: Can Collective Network Signatures Reveal Underlying Geometry?",
-  "version": "1.0.0",
+  "version": "0.9",
   "upload_type": "software",
-  "description": "Code, numerical results, figures and article for a study of correlation spectra of structural observables across ensembles of hyperbolic, Euclidean (Waxman), randomized and empirical networks. This work was conducted independently through the CurioGen research mentorship initiative. Institutional affiliations are provided for author identification only. The views, findings and conclusions presented in this work are those of the authors and do not necessarily reflect those of their affiliated institutions. DRAFT pending approval by the authors: contributions, funding statement, licence and DOI.",
+  "description": "Code, numerical results, figures and article for a study of correlation spectra of structural observables across ensembles of hyperbolic, Euclidean (Waxman), randomized and empirical networks. This work was conducted independently through the CurioGen research mentorship initiative. Institutional affiliations are provided for author identification only. The views, findings and conclusions presented in this work are those of the authors and do not necessarily reflect those of their affiliated institutions.",
   "creators": [
     {
       "name": "Singh, Aaryan",

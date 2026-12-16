@@ -1,10 +1,10 @@
-# DRAFT pending approval by the authors: contributions, funding statement, licence and DOI.
+# Draft metadata for a working version; licence, funding and DOI await the authors' final approval.
 # Generated from _authors.yml (Beyond-Local-Statistics) by tools/sync_metadata.py.
 cff-version: 1.2.0
 message: "If you use this work, please cite it as below."
 type: software
 title: "Beyond Local Statistics: Can Collective Network Signatures Reveal Underlying Geometry?"
-version: 1.0.0
+version: 0.9
 authors:
   - family-names: Singh
     given-names: Aaryan

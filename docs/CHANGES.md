@@ -1,6 +1,6 @@
-# Changes in Version 1.0.0
+# Changes in the corrected analysis (Version 0.9 working draft, to become Version 1.0.0)
 
-Version 1.0.0 corrects the analysis first published in this repository in January 2026 (last earlier
+This version corrects the analysis first published in this repository in January 2026 (last earlier
 commit: `728f888`). The corrections are made inside the original scripts, which keep their names, folders and
 procedural structure. Code that is shared by many scripts (the network models, the observables, the spectral
 statistics and the random seeds) is defined once, in `netgeom/`, so that every script measures the same thing
