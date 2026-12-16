@@ -1,0 +1,145 @@
+matrix,kind,a,b,value
+A,r,degree CV,degree CV,1
+A,r,degree CV,max degree,0.8
+A,r,degree CV,spectral radius,0.8
+A,r,degree CV,transitivity,0
+A,r,degree CV,local clustering,0
+A,r,degree CV,edge Jaccard,0
+A,r,degree CV,path length,0
+A,r,degree CV,modularity,0
+A,r,max degree,degree CV,0.8
+A,r,max degree,max degree,1
+A,r,max degree,spectral radius,0.8
+A,r,max degree,transitivity,0
+A,r,max degree,local clustering,0
+A,r,max degree,edge Jaccard,0
+A,r,max degree,path length,0
+A,r,max degree,modularity,0
+A,r,spectral radius,degree CV,0.8
+A,r,spectral radius,max degree,0.8
+A,r,spectral radius,spectral radius,1
+A,r,spectral radius,transitivity,0
+A,r,spectral radius,local clustering,0
+A,r,spectral radius,edge Jaccard,0
+A,r,spectral radius,path length,0
+A,r,spectral radius,modularity,0
+A,r,transitivity,degree CV,0
+A,r,transitivity,max degree,0
+A,r,transitivity,spectral radius,0
+A,r,transitivity,transitivity,1
+A,r,transitivity,local clustering,0.5
+A,r,transitivity,edge Jaccard,0.5
+A,r,transitivity,path length,0
+A,r,transitivity,modularity,0
+A,r,local clustering,degree CV,0
+A,r,local clustering,max degree,0
+A,r,local clustering,spectral radius,0
+A,r,local clustering,transitivity,0.5
+A,r,local clustering,local clustering,1
+A,r,local clustering,edge Jaccard,0.5
+A,r,local clustering,path length,0
+A,r,local clustering,modularity,0
+A,r,edge Jaccard,degree CV,0
+A,r,edge Jaccard,max degree,0
+A,r,edge Jaccard,spectral radius,0
+A,r,edge Jaccard,transitivity,0.5
+A,r,edge Jaccard,local clustering,0.5
+A,r,edge Jaccard,edge Jaccard,1
+A,r,edge Jaccard,path length,0
+A,r,edge Jaccard,modularity,0
+A,r,path length,degree CV,0
+A,r,path length,max degree,0
+A,r,path length,spectral radius,0
+A,r,path length,transitivity,0
+A,r,path length,local clustering,0
+A,r,path length,edge Jaccard,0
+A,r,path length,path length,1
+A,r,path length,modularity,0
+A,r,modularity,degree CV,0
+A,r,modularity,max degree,0
+A,r,modularity,spectral radius,0
+A,r,modularity,transitivity,0
+A,r,modularity,local clustering,0
+A,r,modularity,edge Jaccard,0
+A,r,modularity,path length,0
+A,r,modularity,modularity,1
+A,eigenvalue,1,,2.6
+A,eigenvalue,2,,2
+A,eigenvalue,3,,1
+A,eigenvalue,4,,1
+A,eigenvalue,5,,0.5
+A,eigenvalue,6,,0.5
+A,eigenvalue,7,,0.2
+A,eigenvalue,8,,0.2
+B,r,degree CV,degree CV,1
+B,r,degree CV,max degree,0
+B,r,degree CV,spectral radius,0
+B,r,degree CV,transitivity,0.8
+B,r,degree CV,local clustering,0
+B,r,degree CV,edge Jaccard,0
+B,r,degree CV,path length,0.8
+B,r,degree CV,modularity,0
+B,r,max degree,degree CV,0
+B,r,max degree,max degree,1
+B,r,max degree,spectral radius,0
+B,r,max degree,transitivity,0
+B,r,max degree,local clustering,0.5
+B,r,max degree,edge Jaccard,0
+B,r,max degree,path length,0
+B,r,max degree,modularity,0.5
+B,r,spectral radius,degree CV,0
+B,r,spectral radius,max degree,0
+B,r,spectral radius,spectral radius,1
+B,r,spectral radius,transitivity,0
+B,r,spectral radius,local clustering,0
+B,r,spectral radius,edge Jaccard,0
+B,r,spectral radius,path length,0
+B,r,spectral radius,modularity,0
+B,r,transitivity,degree CV,0.8
+B,r,transitivity,max degree,0
+B,r,transitivity,spectral radius,0
+B,r,transitivity,transitivity,1
+B,r,transitivity,local clustering,0
+B,r,transitivity,edge Jaccard,0
+B,r,transitivity,path length,0.8
+B,r,transitivity,modularity,0
+B,r,local clustering,degree CV,0
+B,r,local clustering,max degree,0.5
+B,r,local clustering,spectral radius,0
+B,r,local clustering,transitivity,0
+B,r,local clustering,local clustering,1
+B,r,local clustering,edge Jaccard,0
+B,r,local clustering,path length,0
+B,r,local clustering,modularity,0.5
+B,r,edge Jaccard,degree CV,0
+B,r,edge Jaccard,max degree,0
+B,r,edge Jaccard,spectral radius,0
+B,r,edge Jaccard,transitivity,0
+B,r,edge Jaccard,local clustering,0
+B,r,edge Jaccard,edge Jaccard,1
+B,r,edge Jaccard,path length,0
+B,r,edge Jaccard,modularity,0
+B,r,path length,degree CV,0.8
+B,r,path length,max degree,0
+B,r,path length,spectral radius,0
+B,r,path length,transitivity,0.8
+B,r,path length,local clustering,0
+B,r,path length,edge Jaccard,0
+B,r,path length,path length,1
+B,r,path length,modularity,0
+B,r,modularity,degree CV,0
+B,r,modularity,max degree,0.5
+B,r,modularity,spectral radius,0
+B,r,modularity,transitivity,0
+B,r,modularity,local clustering,0.5
+B,r,modularity,edge Jaccard,0
+B,r,modularity,path length,0
+B,r,modularity,modularity,1
+B,eigenvalue,1,,2.6
+B,eigenvalue,2,,2
+B,eigenvalue,3,,1
+B,eigenvalue,4,,1
+B,eigenvalue,5,,0.5
+B,eigenvalue,6,,0.5
+B,eigenvalue,7,,0.2
+B,eigenvalue,8,,0.2

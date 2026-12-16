@@ -1,0 +1,16 @@
+observable,hyperbolic_ref,waxman_ref
+max_degree_frac,-0.322564,-0.234552
+mean_degree,-0.316555,-0.421273
+avg_local_clustering,-0.291129,-0.149038
+mean_core_number,-0.276981,-0.360503
+degree_cv,-0.156082,0.0855695
+mean_edge_jaccard,-0.10668,-0.184972
+transitivity,0.0160114,-0.165921
+community_size_cv,0.0313165,-0.0140618
+spectral_radius_ratio,0.0797871,0.101581
+modularity,0.187579,0.346078
+deg_clust_corr,0.221899,0.0113005
+four_point_delta,0.258927,0.289957
+degree_assortativity,0.289521,-0.017178
+eff_diameter_90,0.401705,0.401577
+avg_path_length,0.44076,0.412583

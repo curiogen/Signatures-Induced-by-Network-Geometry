@@ -1,0 +1,8 @@
+variation,slice,rms_difference,correlations,cos_v1,fraction_baseline_below,leading_mode
+N50,N50_k6_alpha0.2,0.118186,marginal,0.971486,0.082,within sampling noise
+N200,N200_k6_alpha0.2,0.0673028,within sampling noise,0.986897,0.402,within sampling noise
+k4,N100_k4_alpha0.2,0.0775068,within sampling noise,0.994263,0.842,within sampling noise
+k8,N100_k8_alpha0.2,0.0880132,within sampling noise,0.977245,0.15,within sampling noise
+alpha0.1,N100_k6_alpha0.1,0.139006,clear shift,0.967687,0.064,within sampling noise
+alpha0.3,N100_k6_alpha0.3,0.107139,within sampling noise,0.980238,0.194,within sampling noise
+N1000,N1000_k6_alpha0.2,0.14451,clear shift,0.956924,0.03,marginal

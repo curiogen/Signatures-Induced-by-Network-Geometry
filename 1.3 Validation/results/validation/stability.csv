@@ -1,0 +1,17 @@
+model,variation,cos_v1
+hyperbolic,N50,0.960995
+hyperbolic,N200,0.656867
+hyperbolic,T0.3,0.510475
+hyperbolic,T0.7,0.971845
+hyperbolic,k4,0.959761
+hyperbolic,k8,0.988562
+hyperbolic,gamma2.0,0.851873
+hyperbolic,gamma3.0,0.942645
+hyperbolic,N1000,0.0889193
+waxman,N50,0.971486
+waxman,N200,0.986897
+waxman,k4,0.994263
+waxman,k8,0.977245
+waxman,alpha0.1,0.967687
+waxman,alpha0.3,0.980238
+waxman,N1000,0.956924

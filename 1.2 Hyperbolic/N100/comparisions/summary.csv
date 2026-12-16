@@ -1,0 +1,10 @@
+variation,slice,rms_difference,max_abs_difference,baseline_rms_median,baseline_rms_q99,fraction_baseline_above,assessment
+N50,N50_T0.5_k6_gamma2.5,0.113342,0.316214,0.0884522,0.123115,0.054,within sampling noise
+N200,N200_T0.5_k6_gamma2.5,0.112056,0.268691,0.0884522,0.123115,0.06,within sampling noise
+T0.3,N100_T0.3_k6_gamma2.5,0.124777,0.279996,0.0884522,0.123115,0.01,marginal
+T0.7,N100_T0.7_k6_gamma2.5,0.112151,0.36326,0.0884522,0.123115,0.06,within sampling noise
+k4,N100_T0.5_k4_gamma2.5,0.117895,0.290962,0.0884522,0.123115,0.028,marginal
+k8,N100_T0.5_k8_gamma2.5,0.0804734,0.194756,0.0884522,0.123115,0.73,within sampling noise
+gamma2.0,N100_T0.5_k6_gamma2.0,0.164502,0.485625,0.0884522,0.123115,0,clear shift
+gamma3.0,N100_T0.5_k6_gamma3.0,0.117822,0.451735,0.0884522,0.123115,0.028,marginal
+N1000,N1000_T0.5_k6_gamma2.5,0.17373,0.485217,0.0884522,0.123115,0,clear shift

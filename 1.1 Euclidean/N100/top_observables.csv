@@ -1,0 +1,16 @@
+observable,rank,model,er_null,dp_null
+mean_degree,1,0.4132,0.3992,0.3997
+avg_path_length,2,0.4028,0.3944,0.3934
+eff_diameter_90,3,0.3874,0.3874,0.3810
+mean_core_number,4,0.3577,0.3494,0.3430
+modularity,5,0.3229,0.3245,0.3269
+four_point_delta,6,0.2618,0.2181,0.2583
+mean_edge_jaccard,7,0.2147,0.2169,0.2340
+max_degree_frac,8,0.2128,0.1636,0.2042
+transitivity,9,0.1947,0.1982,0.2184
+avg_local_clustering,10,0.1814,0.1893,0.2029
+spectral_radius_ratio,11,0.1034,0.2120,0.1088
+degree_cv,12,0.0967,0.1983,0.0934
+degree_assortativity,13,0.0441,0.0286,0.0305
+deg_clust_corr,14,0.0351,0.0527,0.0580
+community_size_cv,15,0.0141,0.0353,0.0177

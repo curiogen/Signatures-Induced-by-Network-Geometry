@@ -1,0 +1,4 @@
+dataset,network_nodes,network_edges,subsample_nodes,M,jaccard_mean,jaccard_median,jaccard_max,fraction_of_network_covered
+citation,34401,420784,3000,200,0.080981,0.0502363,0.851852,0.964129
+email,33696,180811,3000,200,0.173091,0.15942,0.949951,0.902718
+twitch,9498,153138,3000,200,0.339528,0.323627,0.794258,0.968309
