@@ -24,7 +24,7 @@
 # - β is set by the target degree exponent γ through γ = 1 + 1/β,
 #   i.e. β = 1/(γ − 1). (The earlier version used β = 1 − 2/(γ − 1), set β = 0
 #   for γ ≤ 2, and let radii grow linearly with birth time; that made most
-#   nodes isolated. See docs/CHANGES.md.)
+#   nodes isolated. See CHANGES.md.)
 #
 # How edges are formed:
 # - Every pair of nodes is linked independently with the Fermi–Dirac

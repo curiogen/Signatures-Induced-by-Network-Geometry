@@ -57,7 +57,7 @@
 # The same 15 observables as for every other network in the study
 # (netgeom/observables.py), measured on the largest connected component.
 # The earlier betweenness/closeness, Ricci-curvature proxy and sampled square
-# motifs were replaced by this shared panel; see docs/CHANGES.md.
+# motifs were replaced by this shared panel; see CHANGES.md.
 #
 #
 # PARAMETERS AND OUTPUT

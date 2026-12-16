@@ -40,4 +40,5 @@ lists the checksums of every result file.
 
 ## Version
 
-0.9, working draft, not yet approved by all authors. Citation metadata: [`CITATION.cff`](CITATION.cff).
+0.9, working draft, not yet approved by all authors. Changes from the January 2026 version:
+[`CHANGES.md`](CHANGES.md). Citation metadata: [`CITATION.cff`](CITATION.cff).
