@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Reproduce the whole study, from the raw data to the figures.
 #
-#   ./run_all.sh            everything (about 40 minutes on a 10-core laptop)
+#   ./run_all.sh            everything (about 50 minutes on a 10-core laptop)
 #   ./run_all.sh compute    only the computation (networks, observables, spectra, checks)
 #   ./run_all.sh analysis   only the analysis scripts of 1.1/1.2, the real-data
 #                           quick looks and the figures, from the saved observables
