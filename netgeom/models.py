@@ -1,16 +1,16 @@
 """Network models used in the study.
 
-Every generator takes an explicit ``numpy.random.Generator`` so that each
-network can be reproduced from a recorded seed. Parameters that are meant to
-be controlled (mean degree k, exponent gamma, temperature T, ...) are checked
-in ``tests/test_models.py``.
+The equations and calibrations of the two geometric models. The networks
+themselves are built by the classes PSOInspiredHyperbolicGraph
+(1.0 Generating Networks/1.0.2 Hyperbolic/PSO-N100.py) and WaxmanGraph
+(1.0 Generating Networks/1.0.1 Euclidean/Waxman100.py), which use these
+functions. The two random controls are defined here:
 
-Models
-------
-hyperbolic_graph   static popularity-similarity (PSO) snapshot in the hyperbolic plane
-waxman_graph       Euclidean random geometric graph with exponential distance decay
 er_graph           Erdos-Renyi G(n, m): same size and number of edges, no other structure
 degree_preserving  double-edge-swap randomization of a given graph (keeps every degree)
+
+Every random function takes an explicit ``numpy.random.Generator`` so that each
+network can be reproduced from a recorded seed.
 """
 from __future__ import annotations
 
@@ -88,27 +88,6 @@ def calibrate_hyperbolic_R(N: int, T: float, k: float, gamma: float, seed: int =
     return 0.5 * (lo + hi)
 
 
-def hyperbolic_graph(N: int, T: float, k: float, gamma: float, R: float,
-                     rng: np.random.Generator) -> tuple[nx.Graph, dict]:
-    """One static PSO snapshot.
-
-    Node i (birth order) has radius r_i (``hyperbolic_radii``) and a uniform
-    random angle. Every pair is linked independently with probability
-    ``fermi_dirac(d_ij, R, T)``. Pass the R returned by ``calibrate_hyperbolic_R``.
-    Returns the graph and the node coordinates.
-    """
-    r = hyperbolic_radii(N, gamma)
-    theta = rng.uniform(0.0, 2.0 * np.pi, N)
-    iu, ju = np.triu_indices(N, 1)
-    dtheta = np.pi - np.abs(np.pi - np.abs(theta[iu] - theta[ju]))
-    p = fermi_dirac(hyperbolic_distance(r[iu], r[ju], dtheta), R, T)
-    keep = rng.random(len(iu)) < p
-    G = nx.Graph()
-    G.add_nodes_from(range(N))
-    G.add_edges_from(zip(iu[keep].tolist(), ju[keep].tolist()))
-    return G, {"r": r, "theta": theta}
-
-
 # --------------------------------------------------------------------------- Waxman
 WAXMAN_L = np.sqrt(2.0)  # largest distance in the unit square
 
@@ -128,19 +107,6 @@ def calibrate_waxman_q(N: int, k: float, alpha: float, seed: int = 0) -> float:
     if q > 1.0:
         raise ValueError(f"alpha={alpha} too small to reach mean degree {k} at N={N}")
     return q
-
-
-def waxman_graph(N: int, alpha: float, q: float, rng: np.random.Generator) -> tuple[nx.Graph, dict]:
-    """Waxman graph: uniform points in the unit square, link probability
-    q * exp(-d / (alpha * L)) with L = sqrt(2) (Waxman 1988)."""
-    xy = rng.random((N, 2))
-    iu, ju = np.triu_indices(N, 1)
-    d = np.linalg.norm(xy[iu] - xy[ju], axis=1)
-    keep = rng.random(len(iu)) < q * np.exp(-d / (alpha * WAXMAN_L))
-    G = nx.Graph()
-    G.add_nodes_from(range(N))
-    G.add_edges_from(zip(iu[keep].tolist(), ju[keep].tolist()))
-    return G, {"xy": xy}
 
 
 # --------------------------------------------------------------------------- random controls

@@ -25,6 +25,20 @@ from style import COLORS, DIVERGING, INK, INK2, MARKERS, NAMES, ROOT, RULE, lett
 
 sys.path.insert(0, str(ROOT))
 from netgeom import models  # noqa: E402
+import importlib.util  # noqa: E402
+
+
+def _generator_module(relpath: str, name: str):
+    """The network generators are the classes in 1.0 Generating Networks (file names with spaces and hyphens)."""
+    spec = importlib.util.spec_from_file_location(name, ROOT / relpath)
+    module = importlib.util.module_from_spec(spec)
+    sys.modules[name] = module
+    spec.loader.exec_module(module)
+    return module
+
+
+_PSO = _generator_module("1.0 Generating Networks/1.0.2 Hyperbolic/PSO-N100.py", "pso_n100")
+_WAXMAN = _generator_module("1.0 Generating Networks/1.0.1 Euclidean/Waxman100.py", "waxman100")
 from netgeom.design import GENERATION_LOG, SPECTRA, VALIDATION, by_name, load_config, networks_path, observables_path  # noqa: E402
 from netgeom.observables import LABELS  # noqa: E402
 from netgeom.storage import load_graphs  # noqa: E402
@@ -122,7 +136,9 @@ def hyperbolic_example(i: int):
     e = by_name("hyperbolic_ref")
     p = e["params"]
     log = pd.read_csv(GENERATION_LOG).set_index("ensemble")
-    G, xy = models.hyperbolic_graph(p["N"], p["T"], p["k"], p["gamma"], log.loc["hyperbolic_ref", "R"], _rngs("hyperbolic_ref", i)[0])
+    model = _PSO.PSOInspiredHyperbolicGraph(p["N"], p["T"], p["k"], p["gamma"], R=log.loc["hyperbolic_ref", "R"])
+    G, attrs = model.generate(_rngs("hyperbolic_ref", i)[0])
+    xy = {"r": attrs["radius"], "theta": attrs["angle"]}
     _check_stored("hyperbolic_ref", i, G)
     return G, xy
 
@@ -246,7 +262,8 @@ def data_model_examples() -> pd.DataFrame:
         rows.append(hyp_nodes.assign(model=null, degree=hyp_nodes.a.map(deg)))
     e = by_name("waxman_ref")
     log = pd.read_csv(GENERATION_LOG).set_index("ensemble")
-    G, xy = models.waxman_graph(e["params"]["N"], e["params"]["alpha"], log.loc["waxman_ref", "q"], _rngs("waxman_ref", 0)[0])
+    model = _WAXMAN.WaxmanGraph(e["params"]["N"], e["params"]["k"], e["params"]["alpha"], q=log.loc["waxman_ref", "q"])
+    G, xy = model.generate(_rngs("waxman_ref", 0)[0])
     _check_stored("waxman_ref", 0, G)
     rows.append(pd.DataFrame([{"kind": "edge", "a": a, "b": b} for a, b in G.edges()]).assign(model="waxman"))
     rows.append(pd.DataFrame([{"kind": "node", "a": n, "degree": G.degree(n), "x": 2 * xy["xy"][n, 0] - 1,
