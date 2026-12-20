@@ -451,8 +451,8 @@ L 160.28 134.5005
 " style="fill: none; stroke: #5f6368; stroke-width: 0.6; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="text_11">
-    <text style="font-size: 5.5px; font-family: 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; fill: #5f6368" transform="translate(123.857947 122.505756)">solid: median</text>
-    <text style="font-size: 5.5px; font-family: 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; fill: #5f6368" transform="translate(104.897556 128.4021)">dotted: 5th percentile</text>
+    <text style="font-size: 6px; font-family: 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; fill: #5f6368" transform="translate(120.912087 121.969725)">solid: median</text>
+    <text style="font-size: 6px; font-family: 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; fill: #5f6368" transform="translate(100.228025 128.4021)">dotted: 5th percentile</text>
    </g>
    <g id="text_12">
     <text style="font-size: 7px; font-family: 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1d1d1f" x="26.36" y="6.5325" transform="rotate(-0 26.36 6.5325)">Leading mode from small ensembles</text>

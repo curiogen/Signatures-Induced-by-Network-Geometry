@@ -12,8 +12,8 @@ networks, and with subsamples of three real networks from the Stanford Large Net
 Aaryan Singh (Jaypee University of Information Technology, Solan, India) and Arvind Iyer (Princess Margaret
 Cancer Centre, University Health Network, Toronto, Canada; corresponding author).
 
-This work was conducted independently through the [CurioGen](https://curiogen.github.io) research mentorship
-initiative. Affiliations are given for identification only.
+This work was conducted independently through the CurioGen research mentorship initiative. Institutional
+affiliations are provided for identification purposes only.
 
 ## Repository
 
@@ -38,7 +38,15 @@ conda activate netgeom
 All parameters and the random seed are in `config/experiment.yaml`. `1.3 Validation/results/results_checksums.tsv`
 lists the checksums of every result file.
 
+## Licence
+
+Original code: MIT ([`LICENSE`](LICENSE)). Original figures: CC BY 4.0
+([`LICENSE-CC-BY-4.0.txt`](LICENSE-CC-BY-4.0.txt)). Third-party input networks are not covered and are not in the
+Zenodo archive; `bash data_download.sh` fetches them from SNAP and verifies their checksums. Details:
+[`LICENSES.md`](LICENSES.md).
+
 ## Version
 
-0.9, working draft, not yet approved by all authors. Changes from the January 2026 version:
-[`CHANGES.md`](CHANGES.md). Citation metadata: [`CITATION.cff`](CITATION.cff).
+1.0.0, released 20 December 2026. DOI: [10.5281/zenodo.25464303](https://doi.org/10.5281/zenodo.25464303) (one record for the article and the
+research materials). Article and website: <https://curiogen.github.io/Beyond-Local-Statistics/>. Changes from the
+January 2026 version: [`CHANGES.md`](CHANGES.md). Citation metadata: [`CITATION.cff`](CITATION.cff).

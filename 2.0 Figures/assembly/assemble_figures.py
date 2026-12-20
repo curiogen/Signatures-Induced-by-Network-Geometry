@@ -38,11 +38,24 @@ def arrow(fig, x, y, length=0.022):
 
 def figure_1():
     fig = plt.figure(figsize=(W, 2.35))
-    gs = fig.add_gridspec(1, 4, width_ratios=[0.7, 1.15, 1.1, 1.1], wspace=0.55)
+    gs = fig.add_gridspec(1, 4, width_ratios=[0.7, 1.15, 1.1, 1.1], wspace=0.75)
+    groups = []
     for cell, pid, letter in zip(gs, ["example_networks", "feature_matrix", "correlation_small", "spectrum_small"], "abcd"):
+        n = len(fig.axes)
         put(fig, cell, pid, letter)
-    for x in (0.205, 0.475, 0.735):
-        arrow(fig, x, 0.5)
+        groups.append(fig.axes[n:])
+    # Arrows centred in the gaps between the drawn panels (including their labels), all at the height of the
+    # centre of the observable matrix, so none touches a network, label or axis.
+    fig.canvas.draw()
+    renderer = fig.canvas.get_renderer()
+    inv = fig.transFigure.inverted()
+    def extent(axes):
+        boxes = [inv.transform_bbox(ax.get_tightbbox(renderer)) for ax in axes]
+        return min(b.x0 for b in boxes), max(b.x1 for b in boxes)
+    xs = [extent(g) for g in groups]
+    y = groups[1][0].get_position().y0 + groups[1][0].get_position().height / 2
+    for (_, right), (left, _) in zip(xs[:-1], xs[1:]):
+        arrow(fig, (right + left) / 2, y)
     return fig
 
 
@@ -55,8 +68,8 @@ def figure_2():
 
 
 def figure_3():
-    fig = plt.figure(figsize=(W, 5.6))
-    gs = fig.add_gridspec(2, 2, width_ratios=[1, 1.15], height_ratios=[1, 1.25], hspace=0.55, wspace=0.55)
+    fig = plt.figure(figsize=(W, 6.1))
+    gs = fig.add_gridspec(2, 2, width_ratios=[1, 1.15], height_ratios=[1.2, 1.25], hspace=0.55, wspace=0.55)
     put(fig, gs[0, 0], "spectra_ref", "a")
     put(fig, gs[0, 1], "concentration_synthetic", "b")
     put(fig, gs[1, 0], "loadings_synthetic", "c")
@@ -126,14 +139,14 @@ FIGURES = {"figure_concept_dimensionality": figure_concept, "figure_concept_spec
 # Purpose and take-home message of each figure (written to 2.0 Figures/FIGURES.md).
 MESSAGES = {
     "figure_1": ("Analysis framework", "", "Each network becomes a point in observable space; the spectrum of the observable correlation matrix measures the ensemble's effective dimensionality."),
-    "figure_2": ("The four models", "", "Models matched in size and mean degree differ clearly in local statistics; geometry raises clustering and makes distances more tree-like."),
-    "figure_3": ("Synthetic collective structure", "", "Observables of geometric ensembles are strongly coupled, well above the independence level, with similar concentration across parameters."),
-    "figure_4": ("Reliability checks", "", "Small ensembles inflate concentration and destabilize the leading mode; the hyperbolic leading mode rotates with gamma, T and N."),
-    "figure_5": ("Geometry versus randomized controls", "", "Randomized controls are as concentrated as geometric ensembles; only the correlation pattern separates the hyperbolic model from its controls."),
-    "figure_6": ("Real networks", "", "Real networks are not more concentrated than their randomized versions, have distinctive correlation patterns, and leading modes unlike the models'."),
+    "figure_2": ("The four models", "", "Models matched in size and mean degree differ in local statistics; the hyperbolic model has higher clustering and more tree-like distances than its randomized versions."),
+    "figure_3": ("Synthetic collective structure", "", "Observables of both geometric models are strongly correlated, well above the shuffled level, with similar concentration across parameters."),
+    "figure_4": ("Reliability checks", "", "Small ensembles inflate concentration and destabilize the leading mode; the hyperbolic leading mode shifts with T and N (marginally with gamma)."),
+    "figure_5": ("Geometry versus randomized controls", "", "In 17 of 18 configurations a randomized control is at least as concentrated as the geometric ensemble; at the reference point, the correlation pattern separates the hyperbolic model from its controls."),
+    "figure_6": ("Real networks", "", "Real networks are not more concentrated than their randomized versions, differ from them in correlation pattern, and have leading modes unlike those of the models."),
     "figure_S1": ("Supplementary: generators, spectra, size", "", "Generators reach their target mean degree; spectra of all configurations; concentration versus N; empirical cumulative variance."),
     "figure_S2": ("Supplementary: correlation matrices", "", "Correlation matrices of the reference ensembles and real networks."),
-    "figure_concept_dimensionality": ("Concept (simulated, not study data)", "", "Correlated blocks, finite M and redundancy each create spectral concentration."),
+    "figure_concept_dimensionality": ("Concept (simulated, not study data)", "", "Correlated blocks, finite M and redundancy each produce spectral concentration."),
     "figure_concept_spectrum": ("Concept (constructed matrices, not study data)", "", "Two correlation matrices with different organization can have identical spectra."),
 }
 LAYOUT = {}   # filled by put(): figure -> panels

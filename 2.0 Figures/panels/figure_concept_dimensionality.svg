@@ -381,33 +381,33 @@ L 136.285134 134.085969
 " style="fill: none; stroke: #5f6368; stroke-width: 0.6; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="text_13">
-    <text style="font-size: 5px; font-family: 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #5f6368" x="131.067472" y="70.831112" transform="rotate(-0 131.067472 70.831112)">independence limit, M = 20</text>
+    <text style="font-size: 6px; font-family: 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #5f6368" x="131.067472" y="70.831112" transform="rotate(-0 131.067472 70.831112)">independence limit, M = 20</text>
    </g>
    <g id="text_14">
     <text style="font-size: 6.5px; font-family: 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #1d1d1f" x="78.890848" y="6.117969" transform="rotate(-0 78.890848 6.117969)">independent</text>
    </g>
    <g id="legend_1">
     <g id="patch_29">
-     <path d="M 96.151462 21.013359 
-L 103.851462 21.013359 
-L 103.851462 17.163359 
-L 96.151462 17.163359 
+     <path d="M 92.502946 21.822031 
+L 100.902946 21.822031 
+L 100.902946 17.622031 
+L 92.502946 17.622031 
 z
 " style="fill: #c4c8ce"/>
     </g>
     <g id="text_15">
-     <text style="font-size: 5.5px; font-family: 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1d1d1f" x="108.251462" y="21.013359" transform="rotate(-0 108.251462 21.013359)">M = 20</text>
+     <text style="font-size: 6px; font-family: 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1d1d1f" x="105.702946" y="21.822031" transform="rotate(-0 105.702946 21.822031)">M = 20</text>
     </g>
     <g id="patch_30">
-     <path d="M 96.151462 28.855156 
-L 103.851462 28.855156 
-L 103.851462 25.005156 
-L 96.151462 25.005156 
+     <path d="M 92.502946 30.376719 
+L 100.902946 30.376719 
+L 100.902946 26.176719 
+L 92.502946 26.176719 
 z
 " style="fill: #4459c9"/>
     </g>
     <g id="text_16">
-     <text style="font-size: 5.5px; font-family: 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1d1d1f" x="108.251462" y="28.855156" transform="rotate(-0 108.251462 28.855156)">M = 1000</text>
+     <text style="font-size: 6px; font-family: 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1d1d1f" x="105.702946" y="30.376719" transform="rotate(-0 105.702946 30.376719)">M = 1000</text>
     </g>
    </g>
   </g>

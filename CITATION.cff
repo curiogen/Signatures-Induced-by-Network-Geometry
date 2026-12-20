@@ -1,10 +1,12 @@
-# Draft metadata for a working version; licence, funding and DOI await the authors' final approval.
+# Citation metadata for the article and its research materials, archived together under one Zenodo DOI.
 # Generated from _authors.yml (Beyond-Local-Statistics) by tools/sync_metadata.py.
 cff-version: 1.2.0
 message: "If you use this work, please cite it as below."
 type: software
 title: "Beyond Local Statistics: Can Collective Network Signatures Reveal Underlying Geometry?"
-version: 0.9
+version: 1.0.0
+doi: 10.5281/zenodo.25464303
+date-released: 2026-12-20
 authors:
   - family-names: Singh
     given-names: Aaryan
@@ -18,6 +20,11 @@ authors:
     website: "https://arvindkiyer.com/"
     orcid: "https://orcid.org/0000-0002-8247-700X"
 repository-code: "https://github.com/curiogen/Signatures-Induced-by-Network-Geometry"
+url: "https://curiogen.github.io/Beyond-Local-Statistics/"
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25464303
+    description: Zenodo archive of the article and the research materials
 abstract: >-
   Code, results and article for a study of correlation spectra of structural observables across
   ensembles of hyperbolic, Euclidean (Waxman), randomized and empirical networks, conducted
@@ -28,5 +35,6 @@ keywords:
   - random graphs
   - correlation spectra
   - null models
-# license: to be decided before release
-# doi: added after the Zenodo deposit
+license:
+  - MIT
+  - CC-BY-4.0

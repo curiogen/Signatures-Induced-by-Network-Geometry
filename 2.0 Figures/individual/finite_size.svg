@@ -359,58 +359,58 @@ L 147.664348 134.085969
    </g>
    <g id="legend_1">
     <g id="LineCollection_4">
-     <path d="M 34.84 113.624656 
-L 34.84 108.324656 
+     <path d="M 35.96 110.921281 
+L 35.96 104.921281 
 " style="fill: none; stroke: #4459c9; stroke-width: 0.9"/>
     </g>
     <g id="line2d_24">
-     <path d="M 31.13 110.974656 
-L 38.55 110.974656 
+     <path d="M 31.76 107.921281 
+L 40.16 107.921281 
 " style="fill: none; stroke: #4459c9; stroke-width: 0.9; stroke-linecap: square"/>
     </g>
     <g id="line2d_25">
      <g>
-      <use xlink:href="#mf8883451f4" x="34.84" y="110.974656" style="fill: #4459c9; stroke: #4459c9"/>
+      <use xlink:href="#mf8883451f4" x="35.96" y="107.921281" style="fill: #4459c9; stroke: #4459c9"/>
      </g>
     </g>
     <g id="text_13">
-     <text style="font-size: 5.3px; font-family: 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1d1d1f" x="42.79" y="112.829656" transform="rotate(-0 42.79 112.829656)">Hyperbolic</text>
+     <text style="font-size: 6px; font-family: 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1d1d1f" x="44.96" y="110.021281" transform="rotate(-0 44.96 110.021281)">Hyperbolic</text>
     </g>
     <g id="LineCollection_5">
-     <path d="M 34.84 121.350234 
-L 34.84 116.050234 
+     <path d="M 35.96 119.668156 
+L 35.96 113.668156 
 " style="fill: none; stroke: #9aa0a8; stroke-width: 0.9"/>
     </g>
     <g id="line2d_26">
-     <path d="M 31.13 118.700234 
-L 38.55 118.700234 
+     <path d="M 31.76 116.668156 
+L 40.16 116.668156 
 " style="fill: none; stroke: #9aa0a8; stroke-width: 0.9; stroke-linecap: square"/>
     </g>
     <g id="line2d_27">
      <g>
-      <use xlink:href="#m2fdb347606" x="34.84" y="118.700234" style="fill: #9aa0a8; stroke: #9aa0a8; stroke-linejoin: miter"/>
+      <use xlink:href="#m2fdb347606" x="35.96" y="116.668156" style="fill: #9aa0a8; stroke: #9aa0a8; stroke-linejoin: miter"/>
      </g>
     </g>
     <g id="text_14">
-     <text style="font-size: 5.3px; font-family: 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1d1d1f" x="42.79" y="120.555234" transform="rotate(-0 42.79 120.555234)">Erdős–Rényi</text>
+     <text style="font-size: 6px; font-family: 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1d1d1f" x="44.96" y="118.768156" transform="rotate(-0 44.96 118.768156)">Erdős–Rényi</text>
     </g>
     <g id="LineCollection_6">
-     <path d="M 34.84 128.938344 
-L 34.84 123.638344 
+     <path d="M 35.96 128.258469 
+L 35.96 122.258469 
 " style="fill: none; stroke: #4a4f57; stroke-width: 0.9"/>
     </g>
     <g id="line2d_28">
-     <path d="M 31.13 126.288344 
-L 38.55 126.288344 
+     <path d="M 31.76 125.258469 
+L 40.16 125.258469 
 " style="fill: none; stroke: #4a4f57; stroke-width: 0.9; stroke-linecap: square"/>
     </g>
     <g id="line2d_29">
      <g>
-      <use xlink:href="#m054f531fcd" x="34.84" y="126.288344" style="fill: #4a4f57; stroke: #4a4f57; stroke-linejoin: miter"/>
+      <use xlink:href="#m054f531fcd" x="35.96" y="125.258469" style="fill: #4a4f57; stroke: #4a4f57; stroke-linejoin: miter"/>
      </g>
     </g>
     <g id="text_15">
-     <text style="font-size: 5.3px; font-family: 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1d1d1f" x="42.79" y="128.143344" transform="rotate(-0 42.79 128.143344)">Degree-preserving</text>
+     <text style="font-size: 6px; font-family: 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1d1d1f" x="44.96" y="127.358469" transform="rotate(-0 44.96 127.358469)">Degree-preserving</text>
     </g>
    </g>
   </g>
@@ -701,58 +701,58 @@ L 305.36 134.085969
    </g>
    <g id="legend_2">
     <g id="LineCollection_10">
-     <path d="M 192.535652 113.656125 
-L 192.535652 108.356125 
+     <path d="M 193.655652 110.956906 
+L 193.655652 104.956906 
 " style="fill: none; stroke: #b5338a; stroke-width: 0.9"/>
     </g>
     <g id="line2d_53">
-     <path d="M 188.825652 111.006125 
-L 196.245652 111.006125 
+     <path d="M 189.455652 107.956906 
+L 197.855652 107.956906 
 " style="fill: none; stroke: #b5338a; stroke-width: 0.9; stroke-linecap: square"/>
     </g>
     <g id="line2d_54">
      <g>
-      <use xlink:href="#mb2e78e701d" x="192.535652" y="111.006125" style="fill: #b5338a; stroke: #b5338a; stroke-linejoin: miter"/>
+      <use xlink:href="#mb2e78e701d" x="193.655652" y="107.956906" style="fill: #b5338a; stroke: #b5338a; stroke-linejoin: miter"/>
      </g>
     </g>
     <g id="text_27">
-     <text style="font-size: 5.3px; font-family: 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1d1d1f" x="200.485652" y="112.861125" transform="rotate(-0 200.485652 112.861125)">Waxman</text>
+     <text style="font-size: 6px; font-family: 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1d1d1f" x="202.655652" y="110.056906" transform="rotate(-0 202.655652 110.056906)">Waxman</text>
     </g>
     <g id="LineCollection_11">
-     <path d="M 192.535652 121.350234 
-L 192.535652 116.050234 
+     <path d="M 193.655652 119.668156 
+L 193.655652 113.668156 
 " style="fill: none; stroke: #9aa0a8; stroke-width: 0.9"/>
     </g>
     <g id="line2d_55">
-     <path d="M 188.825652 118.700234 
-L 196.245652 118.700234 
+     <path d="M 189.455652 116.668156 
+L 197.855652 116.668156 
 " style="fill: none; stroke: #9aa0a8; stroke-width: 0.9; stroke-linecap: square"/>
     </g>
     <g id="line2d_56">
      <g>
-      <use xlink:href="#m2fdb347606" x="192.535652" y="118.700234" style="fill: #9aa0a8; stroke: #9aa0a8; stroke-linejoin: miter"/>
+      <use xlink:href="#m2fdb347606" x="193.655652" y="116.668156" style="fill: #9aa0a8; stroke: #9aa0a8; stroke-linejoin: miter"/>
      </g>
     </g>
     <g id="text_28">
-     <text style="font-size: 5.3px; font-family: 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1d1d1f" x="200.485652" y="120.555234" transform="rotate(-0 200.485652 120.555234)">Erdős–Rényi</text>
+     <text style="font-size: 6px; font-family: 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1d1d1f" x="202.655652" y="118.768156" transform="rotate(-0 202.655652 118.768156)">Erdős–Rényi</text>
     </g>
     <g id="LineCollection_12">
-     <path d="M 192.535652 128.938344 
-L 192.535652 123.638344 
+     <path d="M 193.655652 128.258469 
+L 193.655652 122.258469 
 " style="fill: none; stroke: #4a4f57; stroke-width: 0.9"/>
     </g>
     <g id="line2d_57">
-     <path d="M 188.825652 126.288344 
-L 196.245652 126.288344 
+     <path d="M 189.455652 125.258469 
+L 197.855652 125.258469 
 " style="fill: none; stroke: #4a4f57; stroke-width: 0.9; stroke-linecap: square"/>
     </g>
     <g id="line2d_58">
      <g>
-      <use xlink:href="#m054f531fcd" x="192.535652" y="126.288344" style="fill: #4a4f57; stroke: #4a4f57; stroke-linejoin: miter"/>
+      <use xlink:href="#m054f531fcd" x="193.655652" y="125.258469" style="fill: #4a4f57; stroke: #4a4f57; stroke-linejoin: miter"/>
      </g>
     </g>
     <g id="text_29">
-     <text style="font-size: 5.3px; font-family: 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1d1d1f" x="200.485652" y="128.143344" transform="rotate(-0 200.485652 128.143344)">Degree-preserving</text>
+     <text style="font-size: 6px; font-family: 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1d1d1f" x="202.655652" y="127.358469" transform="rotate(-0 202.655652 127.358469)">Degree-preserving</text>
     </g>
    </g>
   </g>

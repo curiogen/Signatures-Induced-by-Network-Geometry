@@ -1,8 +1,12 @@
 {
   "title": "Beyond Local Statistics: Can Collective Network Signatures Reveal Underlying Geometry?",
-  "version": "0.9",
-  "upload_type": "software",
-  "description": "Code, numerical results, figures and article for a study of correlation spectra of structural observables across ensembles of hyperbolic, Euclidean (Waxman), randomized and empirical networks. This work was conducted independently through the CurioGen research mentorship initiative. Institutional affiliations are provided for author identification only. The views, findings and conclusions presented in this work are those of the authors and do not necessarily reflect those of their affiliated institutions.",
+  "version": "1.0.0",
+  "doi": "10.5281/zenodo.25464303",
+  "publication_date": "2026-12-20",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "access_right": "open",
+  "description": "Article (PDF), code, numerical results and figures for a study of correlation spectra of structural observables across ensembles of hyperbolic, Euclidean (Waxman), randomized and empirical networks. This work was conducted independently through the CurioGen research mentorship initiative. Institutional affiliations are provided for identification purposes only.",
   "creators": [
     {
       "name": "Singh, Aaryan",
@@ -21,11 +25,22 @@
     "correlation spectra",
     "null models"
   ],
-  "notes": "This work was undertaken through the CurioGen research mentorship initiative.",
+  "license": "cc-by-4.0",
+  "notes": "Licences: original code under MIT; original article and figures under CC BY 4.0 (see LICENSES.md). Third-party input networks are not included; data_download.sh fetches them from the Stanford Large Network Dataset Collection.",
   "related_identifiers": [
     {
-      "identifier": "https://github.com/curiogen/Signatures-Induced-by-Network-Geometry",
-      "relation": "isSupplementTo",
+      "identifier": "https://github.com/curiogen/Signatures-Induced-by-Network-Geometry/tree/v1.0.0",
+      "relation": "isSupplementedBy",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://github.com/curiogen/Beyond-Local-Statistics",
+      "relation": "isSupplementedBy",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://curiogen.github.io/Beyond-Local-Statistics/",
+      "relation": "isIdenticalTo",
       "scheme": "url"
     }
   ]

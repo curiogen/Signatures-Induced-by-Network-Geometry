@@ -2,8 +2,8 @@
 # Fetch the empirical data that is not stored in the repository and verify all
 # three input networks against the checksums used in the study.
 #
-#   Real World Data (citation)/cit-HepPh.txt         in the repository (SNAP cit-HepPh)
-#   Real World Data (email-Enron)/email-Enron.txt    in the repository (SNAP email-Enron)
+#   Real World Data (citation)/cit-HepPh.txt         in the git repository; not in the Zenodo archive (SNAP cit-HepPh)
+#   Real World Data (email-Enron)/email-Enron.txt    in the git repository; not in the Zenodo archive (SNAP email-Enron)
 #   Real World Data (twitch)/twitch/DE/musae_DE_edges.csv
 #                                                    downloaded from SNAP (twitch.zip)
 #

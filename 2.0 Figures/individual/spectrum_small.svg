@@ -312,11 +312,19 @@ L 121.936563 112.390125
 " style="fill: none; stroke: #5f6368; stroke-width: 0.6; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="text_12">
-    <text style="font-size: 5.5px; font-family: 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; fill: #5f6368" transform="translate(84.920441 85.450561)">independent</text>
-    <text style="font-size: 5.5px; font-family: 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; fill: #5f6368" transform="translate(85.542629 91.331436)">observables</text>
-   </g>
-   <g id="text_13">
     <text style="font-size: 7px; font-family: 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1d1d1f" x="21.496563" y="6.598125" transform="rotate(-0 21.496563 6.598125)">Spectrum of C</text>
+   </g>
+   <g id="legend_1">
+    <g id="line2d_11">
+     <path d="M 66.7075 24.042281 
+L 72.7075 24.042281 
+L 78.7075 24.042281 
+" style="fill: none; stroke-dasharray: 2.96,1.28; stroke-dashoffset: 0; stroke: #5f6368; stroke-width: 0.8"/>
+    </g>
+    <g id="text_13">
+     <text style="font-size: 6px; font-family: 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; fill: #1d1d1f" transform="translate(83.5075 22.31625)">independent</text>
+     <text style="font-size: 6px; font-family: 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; fill: #1d1d1f" transform="translate(83.5075 28.73175)">observables</text>
+    </g>
    </g>
   </g>
  </g>

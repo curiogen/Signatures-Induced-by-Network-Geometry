@@ -480,35 +480,35 @@ L 163.78 134.566125
 " style="fill: none; stroke: #5f6368; stroke-width: 0.6; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="text_10">
-    <text style="font-size: 5.5px; font-family: 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #5f6368" x="157.692727" y="44.937538" transform="rotate(-0 157.692727 44.937538)">shuffled (95th pct.)</text>
+    <text style="font-size: 6px; font-family: 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #5f6368" x="157.692727" y="44.937538" transform="rotate(-0 157.692727 44.937538)">shuffled (95th pct.)</text>
    </g>
    <g id="text_11">
     <text style="font-size: 7px; font-family: 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1d1d1f" x="29.86" y="6.598125" transform="rotate(-0 29.86 6.598125)">Correlation spectra, M = 200</text>
    </g>
    <g id="legend_1">
     <g id="line2d_38">
-     <path d="M 34.81 118.670266 
-L 38.66 118.670266 
-L 42.51 118.670266 
+     <path d="M 35.26 117.225188 
+L 39.46 117.225188 
+L 43.66 117.225188 
 " style="fill: none; stroke: #4459c9; stroke-linecap: square"/>
      <g>
-      <use xlink:href="#mf8883451f4" x="38.66" y="118.670266" style="fill: #4459c9; stroke: #4459c9"/>
+      <use xlink:href="#mf8883451f4" x="39.46" y="117.225188" style="fill: #4459c9; stroke: #4459c9"/>
      </g>
     </g>
     <g id="text_12">
-     <text style="font-size: 5.5px; font-family: 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1d1d1f" x="46.91" y="120.595266" transform="rotate(-0 46.91 120.595266)">Hyperbolic</text>
+     <text style="font-size: 6px; font-family: 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1d1d1f" x="48.46" y="119.325187" transform="rotate(-0 48.46 119.325187)">Hyperbolic</text>
     </g>
     <g id="line2d_39">
-     <path d="M 34.81 126.544719 
-L 38.66 126.544719 
-L 42.51 126.544719 
+     <path d="M 35.26 125.8155 
+L 39.46 125.8155 
+L 43.66 125.8155 
 " style="fill: none; stroke: #b5338a; stroke-linecap: square"/>
      <g>
-      <use xlink:href="#mb2e78e701d" x="38.66" y="126.544719" style="fill: #b5338a; stroke: #b5338a; stroke-linejoin: miter"/>
+      <use xlink:href="#mb2e78e701d" x="39.46" y="125.8155" style="fill: #b5338a; stroke: #b5338a; stroke-linejoin: miter"/>
      </g>
     </g>
     <g id="text_13">
-     <text style="font-size: 5.5px; font-family: 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1d1d1f" x="46.91" y="128.469719" transform="rotate(-0 46.91 128.469719)">Waxman</text>
+     <text style="font-size: 6px; font-family: 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1d1d1f" x="48.46" y="127.9155" transform="rotate(-0 48.46 127.9155)">Waxman</text>
     </g>
    </g>
   </g>

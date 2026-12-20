@@ -279,60 +279,60 @@ L 174.776563 134.445812
 " style="fill: none; stroke: #5f6368; stroke-width: 0.6; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="patch_5">
-    <path d="M 116.892079 123.144957 
-Q 116.781508 123.151664 116.670937 123.158372 
+    <path d="M 116.892023 123.158712 
+Q 116.781455 123.164734 116.670887 123.170757 
 " style="fill: none; stroke: #d9dce1; stroke-width: 0.5; stroke-linecap: round"/>
    </g>
    <g id="text_12">
-    <text style="font-size: 5.2px; font-family: 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1d1d1f" x="120.889705" y="123.171359" transform="rotate(-0 120.889705 123.171359)">Hyperbolic (12)</text>
+    <text style="font-size: 6px; font-family: 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1d1d1f" x="120.889705" y="123.377234" transform="rotate(-0 120.889705 123.377234)">Hyperbolic (12)</text>
    </g>
    <g id="patch_6">
-    <path d="M 116.916149 116.163098 
-Q 116.782464 116.184212 116.648778 116.205325 
+    <path d="M 116.9093 116.199199 
+Q 116.780392 116.21754 116.651485 116.235881 
 " style="fill: none; stroke: #d9dce1; stroke-width: 0.5; stroke-linecap: round"/>
    </g>
    <g id="text_13">
-    <text style="font-size: 5.2px; font-family: 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1d1d1f" x="120.889705" y="114.413575" transform="rotate(-0 120.889705 114.413575)">Waxman (11)</text>
+    <text style="font-size: 6px; font-family: 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1d1d1f" x="120.889705" y="114.620075" transform="rotate(-0 120.889705 114.620075)">Waxman (11)</text>
    </g>
    <g id="patch_7">
-    <path d="M 116.940815 72.054838 
-Q 116.779073 72.09276 116.617331 72.130683 
+    <path d="M 116.932143 72.108051 
+Q 116.779848 72.140311 116.627552 72.17257 
 " style="fill: none; stroke: #d9dce1; stroke-width: 0.5; stroke-linecap: round"/>
    </g>
    <g id="text_14">
-    <text style="font-size: 5.2px; font-family: 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1d1d1f" x="120.889705" y="69.171357" transform="rotate(-0 120.889705 69.171357)">Citation (13)</text>
+    <text style="font-size: 6px; font-family: 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1d1d1f" x="120.889705" y="69.380982" transform="rotate(-0 120.889705 69.380982)">Citation (13)</text>
    </g>
    <g id="patch_8">
-    <path d="M 116.901251 75.076832 
-Q 116.781516 75.066122 116.66178 75.055412 
+    <path d="M 116.901233 75.058159 
+Q 116.781499 75.048452 116.661764 75.038745 
 " style="fill: none; stroke: #d9dce1; stroke-width: 0.5; stroke-linecap: round"/>
    </g>
    <g id="text_15">
-    <text style="font-size: 5.2px; font-family: 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1d1d1f" x="120.889705" y="77.912891" transform="rotate(-0 120.889705 77.912891)">E-mail (12)</text>
+    <text style="font-size: 6px; font-family: 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1d1d1f" x="120.889705" y="78.119391" transform="rotate(-0 120.889705 78.119391)">E-mail (12)</text>
    </g>
    <g id="patch_9">
-    <path d="M 116.963927 63.426597 
-Q 116.778155 63.479647 116.592383 63.532696 
+    <path d="M 116.949164 63.489705 
+Q 116.777931 63.534175 116.606699 63.578644 
 " style="fill: none; stroke: #d9dce1; stroke-width: 0.5; stroke-linecap: round"/>
    </g>
    <g id="text_16">
-    <text style="font-size: 5.2px; font-family: 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1d1d1f" x="120.889705" y="60.389198" transform="rotate(-0 120.889705 60.389198)">Twitch (7)</text>
+    <text style="font-size: 6px; font-family: 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1d1d1f" x="120.889705" y="60.595698" transform="rotate(-0 120.889705 60.595698)">Twitch (7)</text>
    </g>
    <g id="patch_10">
-    <path d="M 116.892488 129.068595 
-Q 116.77756 129.059963 116.662632 129.051331 
+    <path d="M 116.891964 129.051841 
+Q 116.781399 129.044369 116.670834 129.036896 
 " style="fill: none; stroke: #d9dce1; stroke-width: 0.5; stroke-linecap: round"/>
    </g>
    <g id="text_17">
-    <text style="font-size: 5.2px; font-family: 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1d1d1f" x="120.889705" y="131.933206" transform="rotate(-0 120.889705 131.933206)">ER (hyp.) (11)</text>
+    <text style="font-size: 6px; font-family: 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1d1d1f" x="120.889705" y="132.139081" transform="rotate(-0 120.889705 132.139081)">ER (hyp.) (11)</text>
    </g>
    <g id="patch_11">
-    <path d="M 116.892488 104.790929 
-Q 116.781897 104.793549 116.671306 104.796169 
+    <path d="M 116.891964 104.796214 
+Q 116.781399 104.79857 116.670834 104.800927 
 " style="fill: none; stroke: #d9dce1; stroke-width: 0.5; stroke-linecap: round"/>
    </g>
    <g id="text_18">
-    <text style="font-size: 5.2px; font-family: 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1d1d1f" x="120.889705" y="105.647666" transform="rotate(-0 120.889705 105.647666)">DP (hyp.) (13)</text>
+    <text style="font-size: 6px; font-family: 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1d1d1f" x="120.889705" y="105.853541" transform="rotate(-0 120.889705 105.853541)">DP (hyp.) (13)</text>
    </g>
    <g id="text_19">
     <text style="font-size: 7px; font-family: 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1d1d1f" x="29.696563" y="6.477812" transform="rotate(-0 29.696563 6.477812)">Removing near-duplicates</text>

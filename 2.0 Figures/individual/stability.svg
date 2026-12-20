@@ -612,36 +612,36 @@ z
     </g>
    </g>
    <g id="patch_5">
-    <path d="M 76.897465 59.743489 
-Q 74.007492 59.743489 71.117519 59.743489 
+    <path d="M 76.899165 59.743489 
+Q 74.008561 59.743489 71.117957 59.743489 
 " style="fill: none; stroke: #d9dce1; stroke-width: 0.5; stroke-linecap: round"/>
    </g>
    <g id="text_9">
-    <text style="font-size: 5px; font-family: 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #5f6368" x="80.899829" y="61.015755" transform="rotate(-0 80.899829 61.015755)">N = 200</text>
+    <text style="font-size: 6px; font-family: 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #5f6368" x="80.899829" y="61.270208" transform="rotate(-0 80.899829 61.270208)">N = 200</text>
    </g>
    <g id="patch_6">
-    <path d="M 76.897566 77.581875 
-Q 74.007556 77.581875 71.117545 77.581875 
+    <path d="M 76.896029 77.581875 
+Q 74.006589 77.581875 71.11715 77.581875 
 " style="fill: none; stroke: #d9dce1; stroke-width: 0.5; stroke-linecap: round"/>
    </g>
    <g id="text_10">
-    <text style="font-size: 5px; font-family: 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #5f6368" x="80.899829" y="78.854141" transform="rotate(-0 80.899829 78.854141)">T = 0.3</text>
+    <text style="font-size: 6px; font-family: 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #5f6368" x="80.899829" y="79.108594" transform="rotate(-0 80.899829 79.108594)">T = 0.3</text>
    </g>
    <g id="patch_7">
-    <path d="M 76.896391 35.981314 
-Q 74.006817 35.981314 71.117243 35.981314 
+    <path d="M 76.897124 35.981314 
+Q 74.007277 35.981314 71.117431 35.981314 
 " style="fill: none; stroke: #d9dce1; stroke-width: 0.5; stroke-linecap: round"/>
    </g>
    <g id="text_11">
-    <text style="font-size: 5px; font-family: 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #5f6368" x="80.899829" y="37.25358" transform="rotate(-0 80.899829 37.25358)">γ = 2.0</text>
+    <text style="font-size: 6px; font-family: 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #5f6368" x="80.899829" y="37.508033" transform="rotate(-0 80.899829 37.508033)">γ = 2.0</text>
    </g>
    <g id="patch_8">
-    <path d="M 76.896929 128.949937 
-Q 74.007155 128.949937 71.117381 128.949937 
+    <path d="M 76.895915 128.949937 
+Q 74.006518 128.949937 71.11712 128.949937 
 " style="fill: none; stroke: #d9dce1; stroke-width: 0.5; stroke-linecap: round"/>
    </g>
    <g id="text_12">
-    <text style="font-size: 5px; font-family: 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #5f6368" x="80.899829" y="130.222203" transform="rotate(-0 80.899829 130.222203)">N = 1000</text>
+    <text style="font-size: 6px; font-family: 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #5f6368" x="80.899829" y="130.476656" transform="rotate(-0 80.899829 130.476656)">N = 1000</text>
    </g>
    <g id="PathCollection_2">
     <defs>
@@ -663,12 +663,12 @@ z
     </g>
    </g>
    <g id="patch_9">
-    <path d="M 130.464929 23.180476 
-Q 127.575155 23.180476 124.685381 23.180476 
+    <path d="M 130.463915 23.180476 
+Q 127.574518 23.180476 124.68512 23.180476 
 " style="fill: none; stroke: #d9dce1; stroke-width: 0.5; stroke-linecap: round"/>
    </g>
    <g id="text_13">
-    <text style="font-size: 5px; font-family: 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #5f6368" x="134.467829" y="24.452741" transform="rotate(-0 134.467829 24.452741)">N = 1000</text>
+    <text style="font-size: 6px; font-family: 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #5f6368" x="134.467829" y="24.707195" transform="rotate(-0 134.467829 24.707195)">N = 1000</text>
    </g>
    <g id="text_14">
     <text style="font-size: 7px; font-family: 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1d1d1f" x="26.260469" y="6.525937" transform="rotate(-0 26.260469 6.525937)">Does the leading mode move?</text>

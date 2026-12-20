@@ -50,7 +50,7 @@ VAL = VALIDATION
 COLS = json.load(open(SPEC / "observable_set.json"))["observables"]
 REFS = ["hyperbolic_ref", "waxman_ref", "er_hyperbolic_ref", "dp_hyperbolic_ref", "er_waxman_ref", "dp_waxman_ref"]
 DATASETS = list(CFG["empirical"]["datasets"])
-SHORT = {"hyperbolic_ref": "Hyperbolic", "waxman_ref": "Waxman", "er_hyperbolic_ref": "ER (hyp.)",
+SHORT = {"hyperbolic_ref": "Hyperbolic", "hyperbolic_N1000": "Hyperbolic, N = 1000", "waxman_ref": "Waxman", "er_hyperbolic_ref": "ER (hyp.)",
          "dp_hyperbolic_ref": "DP (hyp.)", "er_waxman_ref": "ER (Wax.)", "dp_waxman_ref": "DP (Wax.)",
          **{f"empirical_{d}": NAMES[d] for d in DATASETS},
          **{f"er_empirical_{d}": f"ER ({NAMES[d].lower()})" for d in DATASETS},
@@ -108,8 +108,8 @@ def _heat(ax, C, labels, show_labels=True, vmax=1.0):
     ax.set_xticks(range(len(labels)))
     ax.set_yticks(range(len(labels)))
     if show_labels:
-        ax.set_xticklabels([LABELS[c] for c in labels], rotation=90, fontsize=5)
-        ax.set_yticklabels([LABELS[c] for c in labels], fontsize=5)
+        ax.set_xticklabels([LABELS[c] for c in labels], rotation=90, fontsize=6)
+        ax.set_yticklabels([LABELS[c] for c in labels], fontsize=6)
     else:
         ax.set_xticklabels([])
         ax.set_yticklabels([])
@@ -223,7 +223,7 @@ def draw_correlation_ref(fig, spec, df, letter=None):
     im = _heat(ax, df.drop(columns="observable").to_numpy(), list(df.observable))
     cb = fig.colorbar(im, ax=ax, fraction=0.04, pad=0.02, ticks=[-1, 0, 1])
     cb.outline.set_visible(False)
-    cb.ax.tick_params(labelsize=5, length=0)
+    cb.ax.tick_params(labelsize=6, length=0)
     cb.set_label("Pearson r", fontsize=6)
     title(ax, "Hyperbolic reference: observable correlations", letter)
 
@@ -238,7 +238,8 @@ def draw_spectrum_small(fig, spec, df, letter=None):
     d = df[df.ensemble == "hyperbolic_ref"]
     ax.bar(d["mode"], d.eigenvalue, width=0.7, color=COLORS["hyperbolic"], lw=0)
     ax.plot(d["mode"], d.null_q95, color=INK2, lw=0.8, ls="--")
-    ax.text(d["mode"].max(), d.null_q95.iloc[-1] + 0.25, "independent\nobservables", ha="right", va="bottom", fontsize=5.5, color=INK2)
+    ax.legend(handles=[Line2D([], [], color=INK2, lw=0.8, ls="--")], labels=["independent\nobservables"],
+              loc="upper right", fontsize=6, handlelength=2)
     ax.set_xlabel("mode k")
     ax.set_ylabel(r"eigenvalue $\lambda_k$")
     ax.set_xticks([1, 5, 10, 15])
@@ -309,7 +310,7 @@ def draw_model_statistics(fig, spec, df, letter=None):
             ax.plot([i - 0.3, i + 0.3], [med, med], color=INK, lw=0.9)
             ax.plot([i, i], [q1, q3], color=INK, lw=0.6)
         ax.set_xticks(range(4))
-        ax.set_xticklabels(["Hyp.", "Wax.", "ER", "DP"], rotation=0, fontsize=5.5)
+        ax.set_xticklabels(["Hyp.", "Wax.", "ER", "DP"], rotation=0, fontsize=6)
         ax.set_xlim(-0.6, 3.6)
         ax.set_title(LABELS[s], loc="center", fontsize=6.5)
         if j == 0:
@@ -324,8 +325,8 @@ def draw_spectra_ref(fig, spec, df, letter=None):
         ax.plot(d["mode"], d.eigenvalue, marker=MARKERS[m], color=COLORS[m], ms=3, lw=1, label=NAMES[m])
     d = df[df.ensemble == "hyperbolic_ref"]
     ax.plot(d["mode"], d.null_q95, color=INK2, ls="--", lw=0.8)
-    ax.text(d["mode"].max(), d.null_q95.iloc[-1] * 1.6, "shuffled (95th pct.)", ha="right", fontsize=5.5, color=INK2)
-    ax.legend(loc="lower left", fontsize=5.5)
+    ax.text(d["mode"].max(), d.null_q95.iloc[-1] * 1.6, "shuffled (95th pct.)", ha="right", fontsize=6, color=INK2)
+    ax.legend(loc="lower left", fontsize=6)
     ax.set_yscale("log")
     ax.set_xlabel("mode k")
     ax.set_ylabel(r"eigenvalue $\lambda_k$")
@@ -354,16 +355,16 @@ def draw_concentration_synthetic(fig, spec, df, letter=None):
             ticks.append(y)
             labels.append(GROUP_LABEL.get(r.group, r.group))
             y -= 1
-        ax.text(ax.get_xlim()[0] if False else 0.0, y + 0.4, "", fontsize=5)
+        ax.text(ax.get_xlim()[0] if False else 0.0, y + 0.4, "", fontsize=6)
         y -= 0.8
     ax.set_yticks(ticks)
-    ax.set_yticklabels(labels, fontsize=5.5)
+    ax.set_yticklabels(labels, fontsize=6)
     ax.set_xlabel(r"leading-mode share $\lambda_1/p$ (95 % BCa interval)")
     ax.set_xlim(0, None)
     ax.legend(handles=[Line2D([], [], marker="o", color=COLORS["hyperbolic"], ms=3, label="Hyperbolic"),
                        Line2D([], [], marker="D", color=COLORS["waxman"], ms=3, label="Waxman"),
                        Line2D([], [], marker="|", color=INK2, ls="", ms=5, label="shuffled 95th pct.")],
-              loc="upper center", bbox_to_anchor=(0.5, -0.22), ncol=3, fontsize=5.5)
+              loc="upper center", bbox_to_anchor=(0.5, -0.22), ncol=3, fontsize=6)
     title(ax, "Concentration across parameters", letter)
 
 
@@ -382,9 +383,9 @@ def draw_loadings_synthetic(fig, spec, df, letter=None):
     ax.barh(y - 0.19, df.waxman_ref, height=0.36, color=COLORS["waxman"], label="Waxman")
     ax.axvline(0, color=INK2, lw=0.5)
     ax.set_yticks(y)
-    ax.set_yticklabels([LABELS[o] for o in df.observable], fontsize=5.5)
+    ax.set_yticklabels([LABELS[o] for o in df.observable], fontsize=6)
     ax.set_xlabel(r"loading on $v_1$ (Waxman sign aligned)")
-    ax.legend(loc="upper left", bbox_to_anchor=(0.0, -0.2), ncol=2, fontsize=5.5)
+    ax.legend(loc="upper left", bbox_to_anchor=(0.0, -0.2), ncol=2, fontsize=6)
     title(ax, "Leading mode", letter)
 
 
@@ -412,7 +413,7 @@ def draw_convergence(fig, spec, df, letter=None):
     ax.set_xscale("log")
     ax.set_xlabel("realizations M")
     ax.set_ylabel(r"$\lambda_1/p$ (median, IQR)")
-    ax.legend(fontsize=5.3, loc="lower right", bbox_to_anchor=(1, 0.17), ncol=2, columnspacing=0.8)
+    ax.legend(fontsize=6, loc="lower right", bbox_to_anchor=(1, 0.22), ncol=3, columnspacing=0.6, handlelength=1.2, handletextpad=0.4)
     title(ax, "Concentration falls as M grows", letter)
 
 
@@ -426,7 +427,7 @@ def draw_mode_convergence(fig, spec, df, letter=None):
     ax.set_ylim(0, 1.02)
     ax.set_xlabel("realizations M")
     ax.set_ylabel(r"|cos| between $v_1$(M) and $v_1$(1000)")
-    ax.text(0.97, 0.05, "solid: median\ndotted: 5th percentile", transform=ax.transAxes, ha="right", fontsize=5.5, color=INK2)
+    ax.text(0.97, 0.05, "solid: median\ndotted: 5th percentile", transform=ax.transAxes, ha="right", fontsize=6, color=INK2)
     title(ax, "Leading mode from small ensembles", letter)
 
 
@@ -452,7 +453,7 @@ def draw_stability(fig, spec, df, letter=None):
         out = v[v.cos_v1 < b.quantile(0.05)]
         for (_, r), ylab in zip(out.iterrows(), spread(out.cos_v1, 0.03)):
             ax.annotate(GROUP_LABEL.get(r.variation, r.variation), (i + 0.2, r.cos_v1), xytext=(i + 0.42, ylab),
-                        fontsize=5, color=INK2, va="center", arrowprops=dict(arrowstyle="-", color=RULE, lw=0.5))
+                        fontsize=6, color=INK2, va="center", arrowprops=dict(arrowstyle="-", color=RULE, lw=0.5))
     ax.set_xticks([0, 1])
     ax.set_xticklabels(["Hyperbolic", "Waxman"])
     ax.set_xlim(-0.6, 1.9)
@@ -473,7 +474,7 @@ def draw_redundancy(fig, spec, df, letter=None):
         c = color_of(r.ensemble)
         ax.plot([0, 1], [r.lambda1_share, r.lambda1_share_reduced], color=c, lw=0.9, marker=MARKERS[family(r.ensemble)], ms=2.8)
         ax.annotate(f"{SHORT[r.ensemble]} ({int(r.p_reduced)})", (1.03, r.lambda1_share_reduced), xytext=(1.12, yl),
-                    fontsize=5.2, va="center", color=INK, arrowprops=dict(arrowstyle="-", color=RULE, lw=0.5))
+                    fontsize=6, va="center", color=INK, arrowprops=dict(arrowstyle="-", color=RULE, lw=0.5))
     ax.set_xticks([0, 1])
     ax.set_xticklabels([f"all {len(COLS)}", "one per\n|r| > 0.9 group"])
     ax.set_xlim(-0.2, 1.9)
@@ -506,14 +507,14 @@ def draw_null_pairs(fig, spec, df, letter=None):
         ax.scatter(x, d.real, marker=MARKERS[m], color=COLORS[m], s=12, label=NAMES[m], zorder=3)
         ax.plot(x, d.shuffle_q95, color=COLORS["shuffle"], ls="--", lw=0.8, label="shuffled 95th pct.")
         ax.set_xticks(x)
-        ax.set_xticklabels([GROUP_LABEL.get(g, g) for g in d.group], rotation=60, ha="right", fontsize=5.2)
+        ax.set_xticklabels([GROUP_LABEL.get(g, g) for g in d.group], rotation=60, ha="right", fontsize=6)
         ax.set_ylim(0, max(df[["real", "er", "dp"]].max()) * 1.12)
         if j == 0:
             ax.set_ylabel(r"$\lambda_1/p$")
             title(ax, "Geometric models and their randomized versions", letter)
         else:
             ax.set_yticklabels([])
-        ax.legend(fontsize=5, loc="lower left", ncol=2, handletextpad=0.3, columnspacing=0.8)
+        ax.legend(fontsize=6, loc="lower left", bbox_to_anchor=(0, 0.27), ncol=2, handletextpad=0.3, columnspacing=0.8)
 
 
 def _pair_matrix(df, value, names):
@@ -535,12 +536,12 @@ def _annotated(ax, A, labels, cmap, vmin, vmax, fmt):
     for i in range(A.shape[0]):
         for j in range(A.shape[1]):
             v = A[i, j]
-            ax.text(j, i, fmt.format(v), ha="center", va="center", fontsize=5,
+            ax.text(j, i, fmt.format(v), ha="center", va="center", fontsize=6,
                     color="white" if (v - vmin) / (vmax - vmin) > 0.6 else INK)
     ax.set_xticks(range(len(labels)))
     ax.set_yticks(range(len(labels)))
-    ax.set_xticklabels(labels, rotation=60, ha="right", fontsize=5.5)
-    ax.set_yticklabels(labels, fontsize=5.5)
+    ax.set_xticklabels(labels, rotation=60, ha="right", fontsize=6)
+    ax.set_yticklabels(labels, fontsize=6)
     ax.tick_params(length=0)
     for s in ax.spines.values():
         s.set_visible(False)
@@ -600,7 +601,7 @@ def draw_concentration_empirical(fig, spec, df, letter=None):
                        Line2D([], [], marker="^", color=COLORS["er"], ms=3, ls="", label="Erdős–Rényi"),
                        Line2D([], [], marker="v", color=COLORS["dp"], ms=3, ls="", label="degree-preserving"),
                        Line2D([], [], color=COLORS["shuffle"], ls="--", label="shuffled 95th pct.")],
-              fontsize=5.3, loc="upper center", bbox_to_anchor=(0.5, -0.16), ncol=4, columnspacing=0.8, handletextpad=0.3)
+              fontsize=6, loc="upper center", bbox_to_anchor=(0.5, -0.16), ncol=4, columnspacing=0.8, handletextpad=0.3)
     title(ax, "Real networks and their randomized versions", letter)
 
 
@@ -648,7 +649,7 @@ def draw_empirical_distance(fig, spec, df, letter=None):
     ax.set_xticklabels([NAMES[d] for d in DATASETS])
     ax.set_ylim(0, None)
     ax.set_ylabel("RMS difference of correlations\n(median, 5–95 %)")
-    ax.legend(fontsize=5.3, loc="center left", bbox_to_anchor=(0.0, 0.5))
+    ax.legend(fontsize=6, loc="upper center", bbox_to_anchor=(0.5, -0.16), ncol=3, columnspacing=0.8, handletextpad=0.3)
     title(ax, "Is the correlation pattern distinctive?", letter)
 
 
@@ -671,13 +672,13 @@ def draw_loadings_all(fig, spec, df, letter=None):
     im = ax.imshow(A, cmap=DIVERGING, vmin=-lim, vmax=lim, aspect="auto")
     cb = ax.figure.colorbar(im, ax=ax, fraction=0.05, pad=0.03)
     cb.outline.set_visible(False)
-    cb.ax.tick_params(labelsize=5, length=0)
+    cb.ax.tick_params(labelsize=6, length=0)
     cb.set_label("loading", fontsize=6)
     ax.set_yticks(range(len(df)))
-    ax.set_yticklabels([LABELS[o] for o in df.observable], fontsize=5.5)
+    ax.set_yticklabels([LABELS[o] for o in df.observable], fontsize=6)
     cols = list(df.columns[1:])
     ax.set_xticks(range(len(cols)))
-    ax.set_xticklabels([SHORT[c] for c in cols], rotation=45, ha="right", fontsize=5.5)
+    ax.set_xticklabels([SHORT[c] for c in cols], rotation=45, ha="right", fontsize=6)
     ax.tick_params(length=0)
     for s in ax.spines.values():
         s.set_visible(False)
@@ -737,8 +738,8 @@ def draw_toy_spectra(fig, spec, df, letter=None):
         ax.set_title(regime, loc="center", fontsize=6.5)
         if j == 0:
             ax.set_ylabel(r"eigenvalue $\lambda_k$")
-            ax.legend(fontsize=5.5, loc="upper right")
-            ax.text(12.4, df[df.M == 20].mp_edge.iloc[0] + 0.15, "independence limit, M = 20", ha="right", fontsize=5, color=INK2)
+            ax.legend(fontsize=6, loc="upper right")
+            ax.text(12.4, df[df.M == 20].mp_edge.iloc[0] + 0.15, "independence limit, M = 20", ha="right", fontsize=6, color=INK2)
             letter_at(ax, -0.3, 1.1, letter)
         else:
             ax.set_yticklabels([])
@@ -773,9 +774,9 @@ def draw_toy_same_spectrum(fig, spec, df, letter=None):
         C = d.pivot(index="a", columns="b", values="value").loc[SS_NAMES, SS_NAMES].to_numpy()
         ax.imshow(C, cmap=DIVERGING, vmin=-1, vmax=1)
         ax.set_xticks(range(8))
-        ax.set_xticklabels(SS_NAMES, rotation=60, ha="right", fontsize=5)
+        ax.set_xticklabels(SS_NAMES, rotation=60, ha="right", fontsize=6)
         ax.set_yticks(range(8))
-        ax.set_yticklabels(SS_NAMES if j == 0 else [], fontsize=5)
+        ax.set_yticklabels(SS_NAMES if j == 0 else [], fontsize=6)
         ax.tick_params(length=0)
         ax.set_title(f"ensemble {name}", fontsize=6.5)
         if j == 0:
@@ -789,7 +790,7 @@ def draw_toy_same_spectrum(fig, spec, df, letter=None):
     ax.set_xlabel("mode k")
     ax.set_ylabel(r"eigenvalue $\lambda_k$")
     ax.set_title("identical spectra", fontsize=6.5)
-    ax.legend(fontsize=5.5, loc="upper right")
+    ax.legend(fontsize=6, loc="upper right")
 
 
 # =========================================================================== Supplementary
@@ -815,7 +816,7 @@ def draw_generator_check(fig, spec, df, letter=None):
         labels.append(f"{NAMES[r.model]} · {GROUP_LABEL.get(tag, tag)}")
         y -= 1
     ax.set_yticks(ticks)
-    ax.set_yticklabels(labels, fontsize=5.3)
+    ax.set_yticklabels(labels, fontsize=6)
     ax.set_xlabel("realized mean degree (mean ± s.d.); black tick: target k")
     title(ax, "Generators hit their target mean degree", letter)
 
@@ -839,7 +840,7 @@ def draw_all_spectra(fig, spec, df, letter=None):
         ax.plot(ref["mode"], ref.null_q95, color=INK2, ls="--", lw=0.8)
         ax.set_yscale("log")
         ax.set_xlabel("mode k")
-        ax.set_title(NAMES[m] + " (thick: reference)", loc="center", fontsize=6.5)
+        ax.set_title(NAMES[m], loc="center", fontsize=6.5)
         if j == 0:
             ax.set_ylabel(r"$\lambda_k$")
             letter_at(ax, -0.25, 1.08, letter)
@@ -888,7 +889,7 @@ def draw_finite_size(fig, spec, df, letter=None):
         ax.set_xlabel("nodes N")
         ax.set_ylim(0, None)
         ax.set_title(NAMES[m], loc="center", fontsize=6.5)
-        ax.legend(fontsize=5.3, loc="lower left")
+        ax.legend(fontsize=6, loc="lower left")
         if j == 0:
             ax.set_ylabel(r"$\lambda_1/p$")
             letter_at(ax, -0.25, 1.08, letter)

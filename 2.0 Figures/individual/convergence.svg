@@ -541,61 +541,61 @@ L 163.686562 134.566125
    </g>
    <g id="legend_1">
     <g id="line2d_31">
-     <path d="M 83.938125 90.863518 
-L 87.648125 90.863518 
-L 91.358125 90.863518 
+     <path d="M 47.592187 90.28629 
+L 51.192187 90.28629 
+L 54.792187 90.28629 
 " style="fill: none; stroke: #4459c9; stroke-width: 1.1; stroke-linecap: square"/>
      <g>
-      <use xlink:href="#m3626830f4e" x="87.648125" y="90.863518" style="fill: #4459c9; stroke: #4459c9"/>
+      <use xlink:href="#m3626830f4e" x="51.192187" y="90.28629" style="fill: #4459c9; stroke: #4459c9"/>
      </g>
     </g>
     <g id="text_15">
-     <text style="font-size: 5.3px; font-family: 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1d1d1f" x="95.598125" y="92.718518" transform="rotate(-0 95.598125 92.718518)">Hyperbolic</text>
+     <text style="font-size: 6px; font-family: 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1d1d1f" x="57.192187" y="92.38629" transform="rotate(-0 57.192187 92.38629)">Hyperbolic</text>
     </g>
     <g id="line2d_32">
-     <path d="M 83.938125 98.451628 
-L 87.648125 98.451628 
-L 91.358125 98.451628 
+     <path d="M 47.592187 98.876603 
+L 51.192187 98.876603 
+L 54.792187 98.876603 
 " style="fill: none; stroke: #b5338a; stroke-width: 1.1; stroke-linecap: square"/>
      <g>
-      <use xlink:href="#m1cbe4f2c64" x="87.648125" y="98.451628" style="fill: #b5338a; stroke: #b5338a; stroke-linejoin: miter"/>
+      <use xlink:href="#m1cbe4f2c64" x="51.192187" y="98.876603" style="fill: #b5338a; stroke: #b5338a; stroke-linejoin: miter"/>
      </g>
     </g>
     <g id="text_16">
-     <text style="font-size: 5.3px; font-family: 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1d1d1f" x="95.598125" y="100.306628" transform="rotate(-0 95.598125 100.306628)">Waxman</text>
+     <text style="font-size: 6px; font-family: 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1d1d1f" x="57.192187" y="100.976603" transform="rotate(-0 57.192187 100.976603)">Waxman</text>
     </g>
     <g id="line2d_33">
-     <path d="M 83.938125 106.070377 
-L 87.648125 106.070377 
-L 91.358125 106.070377 
+     <path d="M 89.135625 90.28629 
+L 92.735625 90.28629 
+L 96.335625 90.28629 
 " style="fill: none; stroke: #9aa0a8; stroke-width: 1.1; stroke-linecap: square"/>
      <g>
-      <use xlink:href="#m360ff06c92" x="87.648125" y="106.070377" style="fill: #9aa0a8; stroke: #9aa0a8; stroke-linejoin: miter"/>
+      <use xlink:href="#m360ff06c92" x="92.735625" y="90.28629" style="fill: #9aa0a8; stroke: #9aa0a8; stroke-linejoin: miter"/>
      </g>
     </g>
     <g id="text_17">
-     <text style="font-size: 5.3px; font-family: 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1d1d1f" x="95.598125" y="107.925377" transform="rotate(-0 95.598125 107.925377)">ER (hyp.)</text>
+     <text style="font-size: 6px; font-family: 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1d1d1f" x="98.735625" y="92.38629" transform="rotate(-0 98.735625 92.38629)">ER (hyp.)</text>
     </g>
     <g id="line2d_34">
-     <path d="M 124.874828 90.863518 
-L 128.584828 90.863518 
-L 132.294828 90.863518 
+     <path d="M 89.135625 98.946915 
+L 92.735625 98.946915 
+L 96.335625 98.946915 
 " style="fill: none; stroke: #4a4f57; stroke-width: 1.1; stroke-linecap: square"/>
      <g>
-      <use xlink:href="#m7ac5084c0d" x="128.584828" y="90.863518" style="fill: #4a4f57; stroke: #4a4f57; stroke-linejoin: miter"/>
+      <use xlink:href="#m7ac5084c0d" x="92.735625" y="98.946915" style="fill: #4a4f57; stroke: #4a4f57; stroke-linejoin: miter"/>
      </g>
     </g>
     <g id="text_18">
-     <text style="font-size: 5.3px; font-family: 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1d1d1f" x="136.534828" y="92.718518" transform="rotate(-0 136.534828 92.718518)">DP (hyp.)</text>
+     <text style="font-size: 6px; font-family: 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1d1d1f" x="98.735625" y="101.046915" transform="rotate(-0 98.735625 101.046915)">DP (hyp.)</text>
     </g>
     <g id="line2d_35">
-     <path d="M 124.874828 98.451628 
-L 128.584828 98.451628 
-L 132.294828 98.451628 
+     <path d="M 127.673437 90.28629 
+L 131.273437 90.28629 
+L 134.873437 90.28629 
 " style="fill: none; stroke-dasharray: 3.7,1.6; stroke-dashoffset: 0; stroke: #c4c8ce"/>
     </g>
     <g id="text_19">
-     <text style="font-size: 5.3px; font-family: 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1d1d1f" x="136.534828" y="100.306628" transform="rotate(-0 136.534828 100.306628)">shuffled</text>
+     <text style="font-size: 6px; font-family: 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1d1d1f" x="137.273437" y="92.38629" transform="rotate(-0 137.273437 92.38629)">shuffled</text>
     </g>
    </g>
   </g>

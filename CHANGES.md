@@ -1,6 +1,8 @@
 # Changes
 
-## Version 0.9 (working draft)
+## Version 1.0.0 (20 December 2026)
+
+DOI: https://doi.org/10.5281/zenodo.25464303
 
 Revision of the analysis first published in January 2026 (commit `728f888`). Folders and scripts keep their
 names and roles. Results of the two versions are not directly comparable, because three changes alter what is
