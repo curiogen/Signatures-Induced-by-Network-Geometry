@@ -6,3 +6,25 @@ __pycache__/
 *.npy
 *.pkl
 .DS_Store
+
+# Generated networks: large, and regenerated exactly from their seeds
+*.npz
+
+# Run logs
+logs/
+
+# Exceptions to *.csv: the numerical results of the study are version-controlled,
+# so that figures and the article can be checked without rerunning the analysis
+# (1.3 Validation/results/results_checksums.tsv lists their checksums).
+!1.0 Generating Networks/generation_log.csv
+!1.0 Generating Networks/**/observables.csv
+!1.0 Generating Networks/**/correlation_matrix.csv
+!1.1 Euclidean/**/*.csv
+!1.2 Hyperbolic/**/*.csv
+!1.3 Validation/results/**/*.csv
+!Real World Data */**/*.csv
+!2.0 Figures/source_data/*.csv
+!cross_network_structure_summary.csv
+
+# ...except the raw Twitch edge list: third-party data, fetched by data_download.sh
+Real World Data (twitch)/twitch/DE/musae_DE_edges.csv

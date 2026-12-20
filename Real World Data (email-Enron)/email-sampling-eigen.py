@@ -1,17 +1,18 @@
+# Eigenvalue spectra of every correlation matrix in email_correlations/
+# (data and null models). Version 1: paths relative to this folder; no
+# diagonal shift (a correlation matrix is positive semi-definite).
+
 import numpy as np
 import pandas as pd
 from pathlib import Path
 
-CORR_DIR = Path("email_correlations")
-OUT_FILE = Path("email_cloud/eigen_spectra.csv")
+BASE = Path(__file__).parent
+CORR_DIR = BASE / "email_correlations"
+OUT_FILE = BASE / "email_cloud" / "eigen_spectra.csv"
 OUT_FILE.parent.mkdir(exist_ok=True)
-
-EPS = 1e-8
-
 
 def safe_eigenvalues(C):
     C = 0.5 * (C + C.T)
-    C = C + EPS * np.eye(C.shape[0])
     vals = np.linalg.eigvalsh(C)
     return np.sort(vals)[::-1]
 
@@ -22,10 +23,7 @@ for file in sorted(CORR_DIR.glob("corr_*.csv")):
     df = pd.read_csv(file, index_col=0)
     C = df.values
 
-    try:
-        eigvals = safe_eigenvalues(C)
-    except Exception:
-        continue
+    eigvals = safe_eigenvalues(C)
 
     for i, val in enumerate(eigvals):
         rows.append({

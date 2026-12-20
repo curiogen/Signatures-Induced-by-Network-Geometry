@@ -1,0 +1,4 @@
+network,lambda1_ratio,lambda1_ci_low,lambda1_ci_high,er_null_lambda1_ratio,dp_null_lambda1_ratio,modes_for_80pct,spectral_gap,clustering_weight,path_core_weight,cos_v1_dp_null,cos_v1_hyperbolic,cos_v1_waxman
+email,0.4885,0.4368,0.5429,0.7064,0.5164,3,3.7861,0.2390,0.1216,0.8051,0.1172,0.2932
+citation,0.5025,0.4705,0.5305,0.7185,0.5145,4,4.6868,0.2947,0.3229,0.2731,0.5163,0.5813
+twitch,0.6552,0.6129,0.6943,0.7958,0.6369,3,8.1148,0.2684,0.2850,0.9571,0.2055,0.0141

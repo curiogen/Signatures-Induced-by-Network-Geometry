@@ -1,0 +1,73 @@
+regime,M,mode,eigenvalue,mp_edge
+independent,20,1,2.19467,3.22102
+independent,20,2,2.02972,3.22102
+independent,20,3,1.5485,3.22102
+independent,20,4,1.38549,3.22102
+independent,20,5,1.21931,3.22102
+independent,20,6,1.03381,3.22102
+independent,20,7,0.752753,3.22102
+independent,20,8,0.68252,3.22102
+independent,20,9,0.560811,3.22102
+independent,20,10,0.343518,3.22102
+independent,20,11,0.188991,3.22102
+independent,20,12,0.0599017,3.22102
+independent,1000,1,1.20192,1.23121
+independent,1000,2,1.1553,1.23121
+independent,1000,3,1.10875,1.23121
+independent,1000,4,1.06855,1.23121
+independent,1000,5,1.027,1.23121
+independent,1000,6,1.0223,1.23121
+independent,1000,7,1.00837,1.23121
+independent,1000,8,0.955383,1.23121
+independent,1000,9,0.921935,1.23121
+independent,1000,10,0.884271,1.23121
+independent,1000,11,0.844225,1.23121
+independent,1000,12,0.801997,1.23121
+two moderate blocks,20,1,2.9192,3.22102
+two moderate blocks,20,2,2.56013,3.22102
+two moderate blocks,20,3,1.67327,3.22102
+two moderate blocks,20,4,1.48241,3.22102
+two moderate blocks,20,5,0.945374,3.22102
+two moderate blocks,20,6,0.766138,3.22102
+two moderate blocks,20,7,0.634027,3.22102
+two moderate blocks,20,8,0.403958,3.22102
+two moderate blocks,20,9,0.289885,3.22102
+two moderate blocks,20,10,0.148828,3.22102
+two moderate blocks,20,11,0.125757,3.22102
+two moderate blocks,20,12,0.0510193,3.22102
+two moderate blocks,1000,1,2.63653,1.23121
+two moderate blocks,1000,2,2.47992,1.23121
+two moderate blocks,1000,3,1.05706,1.23121
+two moderate blocks,1000,4,1.05567,1.23121
+two moderate blocks,1000,5,0.990695,1.23121
+two moderate blocks,1000,6,0.899631,1.23121
+two moderate blocks,1000,7,0.540512,1.23121
+two moderate blocks,1000,8,0.503946,1.23121
+two moderate blocks,1000,9,0.481564,1.23121
+two moderate blocks,1000,10,0.471561,1.23121
+two moderate blocks,1000,11,0.460129,1.23121
+two moderate blocks,1000,12,0.422788,1.23121
+one redundant block,20,1,5.69742,3.22102
+one redundant block,20,2,1.63745,3.22102
+one redundant block,20,3,1.43573,3.22102
+one redundant block,20,4,1.23859,3.22102
+one redundant block,20,5,0.715466,3.22102
+one redundant block,20,6,0.640573,3.22102
+one redundant block,20,7,0.409133,3.22102
+one redundant block,20,8,0.10368,3.22102
+one redundant block,20,9,0.0536053,3.22102
+one redundant block,20,10,0.0298094,3.22102
+one redundant block,20,11,0.024993,3.22102
+one redundant block,20,12,0.0135403,3.22102
+one redundant block,1000,1,5.7643,1.23121
+one redundant block,1000,2,1.11474,1.23121
+one redundant block,1000,3,1.06156,1.23121
+one redundant block,1000,4,1.00587,1.23121
+one redundant block,1000,5,0.971256,1.23121
+one redundant block,1000,6,0.946039,1.23121
+one redundant block,1000,7,0.898937,1.23121
+one redundant block,1000,8,0.0517823,1.23121
+one redundant block,1000,9,0.0507458,1.23121
+one redundant block,1000,10,0.0475655,1.23121
+one redundant block,1000,11,0.0445105,1.23121
+one redundant block,1000,12,0.0426956,1.23121

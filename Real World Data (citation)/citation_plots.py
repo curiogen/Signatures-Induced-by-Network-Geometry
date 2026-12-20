@@ -1,12 +1,20 @@
+# Quick-look plots of the citation correlation spectra: the data and its two
+# null models (every matrix in citation_correlations/).
+# Version 1: paths relative to this folder. The figures of the study are made
+# in 2.0 Figures/.
+
 import os
 import numpy as np
 import pandas as pd
+import matplotlib
+matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-CORR_DIR = "citation_correlations"
+BASE = os.path.dirname(os.path.abspath(__file__))
+CORR_DIR = os.path.join(BASE, "citation_correlations")
 REF_FILE = "corr_citation.csv"
 
-PLOTS_DIR = "citation_plots"
+PLOTS_DIR = os.path.join(BASE, "citation_plots")
 os.makedirs(PLOTS_DIR, exist_ok=True)
 
 
@@ -33,7 +41,7 @@ spectra = {}
 eigenvectors = {}
 labels = None
 
-for fname in os.listdir(CORR_DIR):
+for fname in sorted(os.listdir(CORR_DIR)):
     if not fname.endswith(".csv"):
         continue
     C, labs = load_corr(os.path.join(CORR_DIR, fname))

@@ -1,0 +1,274 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="275.675787pt" height="256.159063pt" viewBox="0 0 275.675787 256.159063" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.9, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M -0 256.159063 
+L 275.675788 256.159063 
+L 275.675788 0 
+L -0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 77.306562 178.8525 
+L 243.626563 178.8525 
+L 243.626563 12.5325 
+L 77.306562 12.5325 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g clip-path="url(#pfdab791bd9)">
+    <image xlink:href="data:image/png;base64,
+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" id="imagedbc3aa6515" transform="scale(1 -1) translate(0 -166.32)" x="77.306562" y="-12.5325" width="166.56" height="166.32"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1"/>
+     <g id="text_1">
+      <text style="font-size: 6px; font-family: 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; fill: #5f6368" transform="translate(84.345875 212.042188) rotate(-90)">path length</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_2"/>
+     <g id="text_2">
+      <text style="font-size: 6px; font-family: 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; fill: #5f6368" transform="translate(95.465281 215.698438) rotate(-90)">eff. diameter</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_3"/>
+     <g id="text_3">
+      <text style="font-size: 6px; font-family: 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; fill: #5f6368" transform="translate(106.535469 214.026875) rotate(-90)">assortativity</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_4"/>
+     <g id="text_4">
+      <text style="font-size: 6px; font-family: 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; fill: #5f6368" transform="translate(117.67175 213.029375) rotate(-90)">four-point δ</text>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_5"/>
+     <g id="text_5">
+      <text style="font-size: 6px; font-family: 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; fill: #5f6368" transform="translate(128.697875 243.712813) rotate(-90)">degree–clustering corr.</text>
+     </g>
+    </g>
+    <g id="xtick_6">
+     <g id="line2d_6"/>
+     <g id="text_6">
+      <text style="font-size: 6px; font-family: 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; fill: #5f6368" transform="translate(139.8065 210.0275) rotate(-90)">modularity</text>
+     </g>
+    </g>
+    <g id="xtick_7">
+     <g id="line2d_7"/>
+     <g id="text_7">
+      <text style="font-size: 6px; font-family: 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; fill: #5f6368" transform="translate(150.873875 254.719063) rotate(-90)">spectral radius / mean deg.</text>
+     </g>
+    </g>
+    <g id="xtick_8">
+     <g id="line2d_8"/>
+     <g id="text_8">
+      <text style="font-size: 6px; font-family: 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; fill: #5f6368" transform="translate(162.034063 234.0275) rotate(-90)">community-size CV</text>
+     </g>
+    </g>
+    <g id="xtick_9">
+     <g id="line2d_9"/>
+     <g id="text_9">
+      <text style="font-size: 6px; font-family: 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; fill: #5f6368" transform="translate(173.063469 209.023438) rotate(-90)">transitivity</text>
+     </g>
+    </g>
+    <g id="xtick_10">
+     <g id="line2d_10"/>
+     <g id="text_10">
+      <text style="font-size: 6px; font-family: 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; fill: #5f6368" transform="translate(184.137875 218.373125) rotate(-90)">edge Jaccard</text>
+     </g>
+    </g>
+    <g id="xtick_11">
+     <g id="line2d_11"/>
+     <g id="text_11">
+      <text style="font-size: 6px; font-family: 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; fill: #5f6368" transform="translate(195.277438 211.035313) rotate(-90)">degree CV</text>
+     </g>
+    </g>
+    <g id="xtick_12">
+     <g id="line2d_12"/>
+     <g id="text_12">
+      <text style="font-size: 6px; font-family: 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; fill: #5f6368" transform="translate(206.345281 232.706563) rotate(-90)">mean core number</text>
+     </g>
+    </g>
+    <g id="xtick_13">
+     <g id="line2d_13"/>
+     <g id="text_13">
+      <text style="font-size: 6px; font-family: 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; fill: #5f6368" transform="translate(217.394844 222.035937) rotate(-90)">local clustering</text>
+     </g>
+    </g>
+    <g id="xtick_14">
+     <g id="line2d_14"/>
+     <g id="text_14">
+      <text style="font-size: 6px; font-family: 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; fill: #5f6368" transform="translate(228.489875 217.7075) rotate(-90)">mean degree</text>
+     </g>
+    </g>
+    <g id="xtick_15">
+     <g id="line2d_15"/>
+     <g id="text_15">
+      <text style="font-size: 6px; font-family: 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; fill: #5f6368" transform="translate(239.606 233.208125) rotate(-90)">max degree / (n−1)</text>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_16"/>
+     <g id="text_16">
+      <text style="font-size: 6px; font-family: 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #5f6368" x="73.806562" y="20.235563" transform="rotate(-0 73.806562 20.235563)">path length</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_17"/>
+     <g id="text_17">
+      <text style="font-size: 6px; font-family: 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #5f6368" x="73.806562" y="31.316531" transform="rotate(-0 73.806562 31.316531)">eff. diameter</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_18"/>
+     <g id="text_18">
+      <text style="font-size: 6px; font-family: 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #5f6368" x="73.806562" y="42.404531" transform="rotate(-0 73.806562 42.404531)">assortativity</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_19"/>
+     <g id="text_19">
+      <text style="font-size: 6px; font-family: 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #5f6368" x="73.806562" y="53.523" transform="rotate(-0 73.806562 53.523)">four-point δ</text>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_20"/>
+     <g id="text_20">
+      <text style="font-size: 6px; font-family: 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #5f6368" x="73.806562" y="64.587563" transform="rotate(-0 73.806562 64.587563)">degree–clustering corr.</text>
+     </g>
+    </g>
+    <g id="ytick_6">
+     <g id="line2d_21"/>
+     <g id="text_21">
+      <text style="font-size: 6px; font-family: 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #5f6368" x="73.806562" y="75.675563" transform="rotate(-0 73.806562 75.675563)">modularity</text>
+     </g>
+    </g>
+    <g id="ytick_7">
+     <g id="line2d_22"/>
+     <g id="text_22">
+      <text style="font-size: 6px; font-family: 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #5f6368" x="73.806562" y="86.763563" transform="rotate(-0 73.806562 86.763563)">spectral radius / mean deg.</text>
+     </g>
+    </g>
+    <g id="ytick_8">
+     <g id="line2d_23"/>
+     <g id="text_23">
+      <text style="font-size: 6px; font-family: 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #5f6368" x="73.806562" y="97.903125" transform="rotate(-0 73.806562 97.903125)">community-size CV</text>
+     </g>
+    </g>
+    <g id="ytick_9">
+     <g id="line2d_24"/>
+     <g id="text_24">
+      <text style="font-size: 6px; font-family: 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #5f6368" x="73.806562" y="108.932531" transform="rotate(-0 73.806562 108.932531)">transitivity</text>
+     </g>
+    </g>
+    <g id="ytick_10">
+     <g id="line2d_25"/>
+     <g id="text_25">
+      <text style="font-size: 6px; font-family: 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #5f6368" x="73.806562" y="120.027562" transform="rotate(-0 73.806562 120.027562)">edge Jaccard</text>
+     </g>
+    </g>
+    <g id="ytick_11">
+     <g id="line2d_26"/>
+     <g id="text_26">
+      <text style="font-size: 6px; font-family: 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #5f6368" x="73.806562" y="131.167125" transform="rotate(-0 73.806562 131.167125)">degree CV</text>
+     </g>
+    </g>
+    <g id="ytick_12">
+     <g id="line2d_27"/>
+     <g id="text_27">
+      <text style="font-size: 6px; font-family: 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #5f6368" x="73.806562" y="142.196531" transform="rotate(-0 73.806562 142.196531)">mean core number</text>
+     </g>
+    </g>
+    <g id="ytick_13">
+     <g id="line2d_28"/>
+     <g id="text_28">
+      <text style="font-size: 6px; font-family: 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #5f6368" x="73.806562" y="153.284531" transform="rotate(-0 73.806562 153.284531)">local clustering</text>
+     </g>
+    </g>
+    <g id="ytick_14">
+     <g id="line2d_29"/>
+     <g id="text_29">
+      <text style="font-size: 6px; font-family: 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #5f6368" x="73.806562" y="164.379562" transform="rotate(-0 73.806562 164.379562)">mean degree</text>
+     </g>
+    </g>
+    <g id="ytick_15">
+     <g id="line2d_30"/>
+     <g id="text_30">
+      <text style="font-size: 6px; font-family: 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #5f6368" x="73.806562" y="175.495688" transform="rotate(-0 73.806562 175.495688)">max degree / (n−1)</text>
+     </g>
+    </g>
+   </g>
+   <g id="text_31">
+    <text style="font-size: 7px; font-family: 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1d1d1f" x="77.306562" y="6.5325" transform="rotate(-0 77.306562 6.5325)">Hyperbolic reference: observable correlations</text>
+   </g>
+  </g>
+  <g id="axes_2">
+   <g id="patch_3">
+    <path d="M 247.197763 167.1165 
+L 254.340163 167.1165 
+L 254.340163 24.2685 
+L 247.197763 24.2685 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <image xlink:href="data:image/png;base64,
+iVBORw0KGgoAAAANSUhEUgAAAB4AAAJTCAYAAAAfaaY5AAADyklEQVR4nO2b0Y0jMQxDaYJdbRtb8tVl7/8UQB5AvgYekhFlyZmcn99/DwGIEDonI2ZGi+BXzdB3zVxxse8ZIwIzWkQ714mIGbGisbh0Qh+ZEStWXEZUN/qormUyJRbrRp9TFycuTiZUWFws69Wqe8ZMiVW4SZy6ODEjZkaLxcmH+uLEvpbJjJgZLbZJ+FDdsKdtiy5U17m0OLmgzfRhxWVDjbe3JyJmxIptEkZUV1yqayBMidU3+py+OJ2MmBktduvjQ3WLuepaJlNi1XUu1b2zp8XJhdarXRAhtN3JhbZJuCBCaKeTC+2dPRdECNW1TKbEatydEIEZLQoHeqbEqhsE1NhATkTMiBUrLiPqayCn7XTSLl9cqLC4TkbMjBaFLZMpsXb54oIIoboGwpRYfafT2eWLCbpEXzYI2FBdr9YuX1yosLhORsyMFvtpwIf6Rp+zOJmgS/RlxWVDu3xxQZvpw259bKjv8oVt5zFTYjUOeyciZsSKxcmICouLGTEzWhRui0yJVfdCqOqKS3UNhCmx+k6n0xenkxEzo8V+4vOhuuJSX8tk2zNmSqy+yxfWxeksTiZU91Vrv7S5oM30Yb3ahhobCCIwo8U2CR+q2yRU10CYEqvu/WotTi5oM33YsGdDu3xxQZvpwwYBGyo8nVg2gTAlVt1crcI4ncXJgw4euorrvbZPjHcjYkasiH7Vt+yr1uLkgjbTfxSnVxenGxEzYkXjM2ZKrLpBQIuTC9pMHxYnGyoc9m5by0TbM2ZKrMbT6UbEjFixOBlRY5xeRMyIFY0rDFNivRWXCSKEFicXWpxcECG03cmFXuEmcSNiRqxYnIyoMU4vImbEisYGwpRYG/ZcECFUd5fJlFiFvzu9suJS3V0mU2IVXpS/suLSTicXWpxcECG0OLnQhj0XRAht2HOhwtPp1n3iVzbeMiVWY5xeRMyIFZWXL28NxIQaT6cbETNixeJkRI1xehExI1Y0zlxMibU4NbyccCNiRqxYrzaiwmHvlp3HTInVV1yo+8RvcTKhvuJC3+50y54xU2L1FRfqGshbnEyoME63Lk6v7BkzJVZfr0bbJqFdlLvQ4uSCCKHFyYX6hr1XN+yhbQJhSqzFyQURQnXPmCmxtpi7IEKo7nRSXVUzJVbdPZca4/QiYkas2GJuRHXDnnY6uVDdPZcWJxeVp9OLiBmxorFXq66BMCVW4el06z7xW5w8qDFOLyJmxIrGyxemxFqcXBAhtDi50HYnF0QIbdhzob1k5IIIocXJhRrj9CJiRqzYsGdEdX/1Vt0m8QdIojLqdcaGygAAAABJRU5ErkJggg==" id="image9e79783d99" transform="scale(1 -1) translate(0 -142.8)" x="247.2" y="-24.24" width="7.2" height="142.8"/>
+   <g id="matplotlib.axis_3"/>
+   <g id="matplotlib.axis_4">
+    <g id="ytick_16">
+     <g id="line2d_31"/>
+     <g id="text_32">
+      <text style="font-size: 6px; font-family: 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #5f6368" x="257.840163" y="169.268531" transform="rotate(-0 257.840163 169.268531)">−1</text>
+     </g>
+    </g>
+    <g id="ytick_17">
+     <g id="line2d_32"/>
+     <g id="text_33">
+      <text style="font-size: 6px; font-family: 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #5f6368" x="257.840163" y="97.844531" transform="rotate(-0 257.840163 97.844531)">0</text>
+     </g>
+    </g>
+    <g id="ytick_18">
+     <g id="line2d_33"/>
+     <g id="text_34">
+      <text style="font-size: 6px; font-family: 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #5f6368" x="257.840163" y="26.420531" transform="rotate(-0 257.840163 26.420531)">1</text>
+     </g>
+    </g>
+    <g id="text_35">
+     <text style="font-size: 6px; font-family: 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #1d1d1f" x="272.985163" y="95.6925" transform="rotate(-90 272.985163 95.6925)">Pearson r</text>
+    </g>
+   </g>
+   <g id="LineCollection_1"/>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pfdab791bd9">
+   <rect x="77.306562" y="12.5325" width="166.32" height="166.32"/>
+  </clipPath>
+ </defs>
+</svg>

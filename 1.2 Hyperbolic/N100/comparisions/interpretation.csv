@@ -1,0 +1,10 @@
+variation,slice,rms_difference,correlations,cos_v1,fraction_baseline_below,leading_mode
+N50,N50_T0.5_k6_gamma2.5,0.113342,within sampling noise,0.960995,0.446,within sampling noise
+N200,N200_T0.5_k6_gamma2.5,0.112056,within sampling noise,0.656867,0.002,clear shift
+T0.3,N100_T0.3_k6_gamma2.5,0.124777,marginal,0.510475,0,clear shift
+T0.7,N100_T0.7_k6_gamma2.5,0.112151,within sampling noise,0.971845,0.594,within sampling noise
+k4,N100_T0.5_k4_gamma2.5,0.117895,marginal,0.959761,0.432,within sampling noise
+k8,N100_T0.5_k8_gamma2.5,0.0804734,within sampling noise,0.988562,0.876,within sampling noise
+gamma2.0,N100_T0.5_k6_gamma2.0,0.164502,clear shift,0.851873,0.044,marginal
+gamma3.0,N100_T0.5_k6_gamma3.0,0.117822,marginal,0.942645,0.308,within sampling noise
+N1000,N1000_T0.5_k6_gamma2.5,0.17373,clear shift,0.0889193,0,clear shift

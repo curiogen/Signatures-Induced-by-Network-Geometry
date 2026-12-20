@@ -1,12 +1,15 @@
 import os
 import numpy as np
 import pandas as pd
+import matplotlib
+matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-CORR_DIR = "email_correlations"
+BASE = os.path.dirname(os.path.abspath(__file__))
+CORR_DIR = os.path.join(BASE, "email_correlations")
 REF_FILE = "corr_email.csv"
 
-PLOTS_DIR = "email_plots"
+PLOTS_DIR = os.path.join(BASE, "email_plots")
 os.makedirs(PLOTS_DIR, exist_ok=True)
 
 
@@ -33,7 +36,7 @@ spectra = {}
 eigenvectors = {}
 labels = None
 
-for fname in os.listdir(CORR_DIR):
+for fname in sorted(os.listdir(CORR_DIR)):
     if not fname.endswith(".csv"):
         continue
     C, labs = load_corr(os.path.join(CORR_DIR, fname))

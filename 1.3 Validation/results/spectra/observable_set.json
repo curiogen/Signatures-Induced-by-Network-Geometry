@@ -1,0 +1,20 @@
+{
+ "observables": [
+  "mean_degree",
+  "degree_cv",
+  "max_degree_frac",
+  "degree_assortativity",
+  "mean_core_number",
+  "transitivity",
+  "avg_local_clustering",
+  "deg_clust_corr",
+  "mean_edge_jaccard",
+  "modularity",
+  "community_size_cv",
+  "avg_path_length",
+  "eff_diameter_90",
+  "spectral_radius_ratio",
+  "four_point_delta"
+ ],
+ "dropped": {}
+}

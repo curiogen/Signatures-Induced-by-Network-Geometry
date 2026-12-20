@@ -3,8 +3,9 @@
 # =============================================================================
 #
 # This script analyzes how correlation structures between network observables
-# behave across different parameter realizations of the same hyperbolic
-# network model.
+# behave across different parameter realizations of the same network model
+# (hyperbolic by default; `python plots.py waxman` for the Waxman slices,
+# written to 1.1 Euclidean/N100/plots).
 #
 # The focus here is NOT on individual pairwise correlations being stable.
 # In fact, we expect many correlations to change significantly when parameters
@@ -24,7 +25,8 @@
 # 1. Pairwise correlation instability maps
 #    - Computes |ΔC| between each parameter slice and a reference slice.
 #    - Visualizes how much individual correlations drift.
-#    - This confirms that pairwise correlations are generally unstable.
+#    - (Version 1) The title gives D, the RMS drift, and the 99th percentile
+#      of D between two same-parameter ensembles, for scale.
 #
 # 2. Eigenvalue spectra of correlation matrices
 #    - Computes the ordered eigenvalue spectrum for each correlation matrix.
@@ -36,6 +38,9 @@
 #      parameter slices.
 #    - High similarity implies that the same collective mode persists even
 #      when individual correlations change.
+#    - (Version 1) The band shows the 1st-99th percentile of the same
+#      similarity between two ensembles with identical parameters: only
+#      values below it indicate that the mode changed.
 #
 # 4. Signature observables
 #    - Aggregates the absolute loadings of observables in the leading eigenvector
@@ -44,25 +49,15 @@
 #      along which the dominant collective mode is expressed.
 #
 #
-# Numerical robustness
+# Numerical note (corrected in version 1)
 # =============================================================================
 #
-# Correlation matrices derived from stochastic network ensembles can be
-# ill-conditioned, contain near-linear dependencies, or suffer from numerical
-# noise. Standard eigenvalue or SVD decompositions may fail in such cases.
-#
-# To ensure the pipeline never crashes:
-# - All matrices are symmetrized and sanitized (NaNs and infinities removed).
-# - Multiple decomposition strategies are attempted (eigvalsh, SVD).
-# - Progressive diagonal regularization is applied when needed.
-# - If a decomposition still fails, that specific slice is safely skipped.
-#
-# Skipping a problematic slice does not invalidate the analysis, since the
-# goal is to detect ensemble-level collective structure, not exact invariance
-# in every single realization.
+# A correlation matrix is symmetric positive semi-definite, so numpy's eigh
+# always succeeds; the earlier sanitizing, SVD fallbacks, diagonal
+# regularization and skipping of slices are removed. Nothing is skipped.
 #
 #
-# Interpretation
+# Interpretation (revised in version 1)
 # =============================================================================
 #
 # If pairwise correlations are unstable but:
@@ -70,34 +65,34 @@
 # - the leading eigenvector is stable,
 # - and the same observables dominate the leading mode,
 #
-# then the system exhibits a low-dimensional collective organization.
+# then the model exhibits a low-dimensional collective organization.
 #
-# These dominant observables are interpreted as a geometric "signature":
-# not because they are invariant themselves, but because they are the main
-# directions along which the underlying geometry expresses itself in the
-# space of observables.
+# That alone does not make the dominant observables a geometric signature:
+# random graphs with the same size and degree sequence (the Erdos-Renyi and
+# degree-preserving nulls) can show the same organization. Whether they do is
+# tested in 1.3 Validation (spectral_analysis.py, run_validation.py) and
+# reported by interpretation.py and verify-signatures.py.
 #
 # =============================================================================
 
-import numpy as np
-import pandas as pd
-import matplotlib.pyplot as plt
-from pathlib import Path
+import sys
 import warnings
+from pathlib import Path
+
+import numpy as np
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+
+ROOT = next(p for p in Path(__file__).resolve().parents if (p / "netgeom").is_dir())
+sys.path.insert(0, str(ROOT))
+
+from netgeom import slices   # noqa: E402
 
 warnings.filterwarnings("ignore")
 
-
-BASE_DIR = Path(__file__).resolve().parents[2]
-
-CORR_DIR = (
-    BASE_DIR
-    / "1.0 Generating Networks"
-    / "1.0.2 Hyperbolic"
-    / "N100"
-)
-
-OUT_DIR = Path(__file__).resolve().parent / "plots"
+MODEL = sys.argv[1] if len(sys.argv) > 1 else "hyperbolic"
+OUT_DIR = slices.ANALYSIS_DIR[MODEL] / "plots"
 
 PAIRWISE_DIR = OUT_DIR / "pairwise_instability"
 SPECTRA_DIR = OUT_DIR / "eigen_spectra"
@@ -107,135 +102,91 @@ SIGNATURE_DIR = OUT_DIR / "signature_observables"
 for d in [PAIRWISE_DIR, SPECTRA_DIR, EIGVEC_DIR, SIGNATURE_DIR]:
     d.mkdir(parents=True, exist_ok=True)
 
-def load_corr(path):
-    df = pd.read_csv(str(path), index_col=0)
-    return df.values, df.index.tolist()
 
-def safe_spectrum(C):
-    """
-    Robust spectrum computation.
-    Tries eigvalsh → SVD → regularized SVD.
-    """
-    C = (C + C.T) / 2.0
-    try:
-        vals = np.linalg.eigvalsh(C)
-        return np.sort(vals)[::-1], "eig"
-    except:
-        pass
+def load_corr(name):
+    df = slices.correlation(name)
+    return df.values.astype(float), df.index.tolist()
 
-    try:
-        s = np.linalg.svd(C, compute_uv=False)
-        return np.sort(s)[::-1], "svd"
-    except:
-        pass
 
-    eps = 1e-8
-    C_reg = C + eps * np.eye(C.shape[0])
-    s = np.linalg.svd(C_reg, compute_uv=False)
-    return np.sort(s)[::-1], "svd_reg"
+ens = slices.model_slices(MODEL)
+REF = slices.reference(MODEL)
+labels = {e["name"]: slices.slice_label(e) for e in ens}
+C_ref, obs_labels = load_corr(REF["name"])
+rms_base = slices.rms_baseline(MODEL)
 
-def safe_leading_eigenvector(C):
-    """
-    Robust leading eigenvector extraction.
-    """
-    C = (C + C.T) / 2.0
-    try:
-        vals, vecs = np.linalg.eigh(C)
-        idx = np.argsort(vals)[::-1]
-        return vecs[:, idx[0]]
-    except:
-        eps = 1e-8
-        C_reg = C + eps * np.eye(C.shape[0])
-        _, _, vt = np.linalg.svd(C_reg)
-        return vt[0]
-
-corr_files = []
-labels_map = {}
-
-for folder in CORR_DIR.iterdir():
-    if folder.is_dir():
-        f = folder / "correlation_matrix.csv"
-        if f.exists():
-            corr_files.append(f)
-            labels_map[f] = folder.name
-
-assert len(corr_files) >= 2, "Not enough correlation matrices found."
-
-# Reference = canonical parameter slice
-REF_PATH = [p for p in corr_files if "N100_T0.5_k6_gamma2.5" in str(p)][0]
-C_ref, obs_labels = load_corr(REF_PATH)
-
-for path in corr_files:
-    if path == REF_PATH:
+# 1. Pairwise correlation instability maps
+for e in ens:
+    if e["name"] == REF["name"]:
         continue
 
-    C, _ = load_corr(path)
+    C, _ = load_corr(e["name"])
     delta = np.abs(C_ref - C)
 
     plt.figure(figsize=(6, 5))
-    plt.imshow(delta, cmap="viridis")
+    plt.imshow(delta, cmap="viridis", vmin=0, vmax=1)
     plt.colorbar(label="|Δ correlation|")
-    plt.title(f"|ΔC| vs reference\n{labels_map[path]}")
+    plt.xticks(range(len(obs_labels)), obs_labels, rotation=90, fontsize=6)
+    plt.yticks(range(len(obs_labels)), obs_labels, fontsize=6)
+    plt.title(f"|ΔC| vs reference: {labels[e['name']]}\n"
+              f"D = {slices.rms_difference(C_ref, C):.3f} (same parameters, 99th pct: {np.quantile(rms_base, 0.99):.3f})",
+              fontsize=8)
     plt.tight_layout()
-    plt.savefig(PAIRWISE_DIR / f"delta_{labels_map[path]}.png")
+    plt.savefig(PAIRWISE_DIR / f"delta_{labels[e['name']]}.png", dpi=150)
     plt.close()
 
+# 2. Eigenvalue spectra
 plt.figure(figsize=(7, 4))
 
-for path in corr_files:
-    C, _ = load_corr(path)
-    eigvals, method = safe_spectrum(C)
-    plt.plot(eigvals, marker="o", label=labels_map[path])
+for e in ens:
+    C, _ = load_corr(e["name"])
+    eigvals, _ = slices.spectrum(C)
+    plt.plot(range(1, len(eigvals) + 1), eigvals, marker="o", label=labels[e["name"]])
 
+plt.axhline(1.0, color="0.5", lw=0.8, ls=":")
 plt.xlabel("Eigenvalue index")
 plt.ylabel("Eigenvalue")
 plt.title("Correlation spectrum across parameter slices")
 plt.legend(fontsize=7)
 plt.tight_layout()
-plt.savefig(SPECTRA_DIR / "eigen_spectra.png")
+plt.savefig(SPECTRA_DIR / "eigen_spectra.png", dpi=150)
 plt.close()
 
-v_ref = safe_leading_eigenvector(C_ref)
-
-sims = {}
-
-for path in corr_files:
-    if path == REF_PATH:
-        continue
-
-    C, _ = load_corr(path)
-    v = safe_leading_eigenvector(C)
-    cos_sim = abs(np.dot(v_ref, v))
-    sims[labels_map[path]] = cos_sim
+# 3. Stability of the dominant eigenvector, against the same-parameter baseline
+stab, stab_base = slices.stability_tables(MODEL)
+lo, hi = np.quantile(stab_base, [0.01, 0.99])
 
 plt.figure(figsize=(7, 4))
-plt.bar(range(len(sims)), sims.values())
-plt.xticks(range(len(sims)), sims.keys(), rotation=30, ha="right")
-plt.ylabel("Cosine similarity with reference v₁")
+plt.axhspan(lo, hi, color="0.85", label="same parameters (1st-99th pct)")
+plt.bar(range(len(stab)), stab["cos_v1"], color="tab:blue")
+plt.xticks(range(len(stab)), stab["variation"], rotation=30, ha="right")
+plt.ylim(0, 1.02)
+plt.ylabel("|cos(v₁, reference v₁)|")
 plt.title("Stability of dominant eigenvector")
+plt.legend(fontsize=7, loc="lower left")
 plt.tight_layout()
-plt.savefig(EIGVEC_DIR / "leading_eigenvector_similarity.png")
+plt.savefig(EIGVEC_DIR / "leading_eigenvector_similarity.png", dpi=150)
 plt.close()
 
+# 4. Signature observables: average |v1| over slices, model and nulls
 weights = {}
+for kind, prefix in (("model", ""), ("ER null", "er_"), ("degree-preserving null", "dp_")):
+    for e in ens:
+        C, labels_obs = load_corr(prefix + e["name"])
+        _, vecs = slices.spectrum(C)
+        for obs, w in zip(labels_obs, np.abs(vecs[:, 0])):
+            weights.setdefault(kind, {}).setdefault(obs, []).append(w)
 
-for path in corr_files:
-    C, labels = load_corr(path)
-    v1 = np.abs(safe_leading_eigenvector(C))
-
-    for obs, w in zip(labels, v1):
-        weights.setdefault(obs, []).append(w)
-
-avg_weights = {k: np.mean(v) for k, v in weights.items()}
-avg_weights = dict(sorted(avg_weights.items(), key=lambda x: x[1], reverse=True))
-
-plt.figure(figsize=(8, 4))
-plt.bar(avg_weights.keys(), avg_weights.values())
-plt.xticks(rotation=45, ha="right")
+order = sorted(obs_labels, key=lambda o: -np.mean(weights["model"][o]))
+x = np.arange(len(order))
+plt.figure(figsize=(9, 4))
+for k, (kind, w) in enumerate(weights.items()):
+    plt.bar(x + (k - 1) * 0.27, [np.mean(w[o]) for o in order], width=0.27, label=kind)
+plt.xticks(x, order, rotation=45, ha="right")
 plt.ylabel("Average |v₁ component|")
-plt.title("Dominant observables in leading collective mode")
+plt.title("Observables in the leading collective mode")
+plt.legend(fontsize=7)
 plt.tight_layout()
-plt.savefig(SIGNATURE_DIR / "signature_observables.png")
+plt.savefig(SIGNATURE_DIR / "signature_observables.png", dpi=150)
 plt.close()
 
 print("All plots generated successfully.")

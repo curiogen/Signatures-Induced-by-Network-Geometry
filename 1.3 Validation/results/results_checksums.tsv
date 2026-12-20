@@ -1,0 +1,139 @@
+file	sha256
+1.0 Generating Networks/1.0.1 Euclidean/N100/N100_k4_alpha0.2/correlation_matrix.csv	58ab28dabf199bb382b209faae585c60e0dde250a107e31a9a2b1a80b230c1bd
+1.0 Generating Networks/1.0.1 Euclidean/N100/N100_k4_alpha0.2/observables.csv	823cf08e4055417f62b2dd3448be22a5926fa02418d0bd737b48d070dcaa8b95
+1.0 Generating Networks/1.0.1 Euclidean/N100/N100_k6_alpha0.1/correlation_matrix.csv	6238ddddc56260844020e594e4471d2e381936be9745baf90373b75d9066011c
+1.0 Generating Networks/1.0.1 Euclidean/N100/N100_k6_alpha0.1/observables.csv	d86a47276875e299d0549f6484784001ac72d51dc435e5774a24e6fbc6fd0ca3
+1.0 Generating Networks/1.0.1 Euclidean/N100/N100_k6_alpha0.2/correlation_matrix.csv	6e64d78b9f0e856f71a348e81672340c66b031a0430f167eb1aa187ede4cbd1a
+1.0 Generating Networks/1.0.1 Euclidean/N100/N100_k6_alpha0.2/observables.csv	0783fc457cc52a5233ed055124b9f1e7fdc36d0fc6e4a0bb946e37a3ff0d4160
+1.0 Generating Networks/1.0.1 Euclidean/N100/N100_k6_alpha0.3/correlation_matrix.csv	578a03deb826878650ac0df3b68798f0dd6632aa15d64c2f83ae3dd78acc314d
+1.0 Generating Networks/1.0.1 Euclidean/N100/N100_k6_alpha0.3/observables.csv	58fd938d035efa7cee9e9b2d1922eb19c5ae62d2296632e8a0f1b52b59cfe824
+1.0 Generating Networks/1.0.1 Euclidean/N100/N100_k8_alpha0.2/correlation_matrix.csv	cdf70c49760c2e8b40699818ef6f2ec06c031bf0865ff030946057becdd64922
+1.0 Generating Networks/1.0.1 Euclidean/N100/N100_k8_alpha0.2/observables.csv	5035ced430fcaf6fcc8fa126d91f5acd88f443ff96bda6bcbee9286d28b827c8
+1.0 Generating Networks/1.0.1 Euclidean/N100/N200_k6_alpha0.2/correlation_matrix.csv	ac055df1a9c9a2b813f972e11313f8292c4169a5d1cd73e8a7b98e99833965a2
+1.0 Generating Networks/1.0.1 Euclidean/N100/N200_k6_alpha0.2/observables.csv	60f6962384e1c2d2ad6b4c5f7483c4a98d19467aa8634a9e80f09bef64e0093c
+1.0 Generating Networks/1.0.1 Euclidean/N100/N50_k6_alpha0.2/correlation_matrix.csv	62b88f1affaee0cd4842ebe00e85c78042799f0a6458a6bfbc3548ffe8d17f8c
+1.0 Generating Networks/1.0.1 Euclidean/N100/N50_k6_alpha0.2/observables.csv	dc8f540ea8585e927e0885e36791216254a9599097737b47ba1be9f31819a377
+1.0 Generating Networks/1.0.1 Euclidean/N1000/N1000_k6_alpha0.2/correlation_matrix.csv	c9aca8de94ec97b191945ebffec94578fbad42656633dfe0e1a9dd5f2b59517d
+1.0 Generating Networks/1.0.1 Euclidean/N1000/N1000_k6_alpha0.2/observables.csv	be31d17a23e0d3192c677ba41a3e70876aed0c00287776b0ec6c929eb5a46a95
+1.0 Generating Networks/1.0.2 Hyperbolic/N100/N100_T0.3_k6_gamma2.5/correlation_matrix.csv	123a5b2b1efeea0532e5512e5b088fb2aa3d6ed9335bcd7c302cc0116a4ff90e
+1.0 Generating Networks/1.0.2 Hyperbolic/N100/N100_T0.3_k6_gamma2.5/observables.csv	91b11f35175f0317123639a3b3fbf6db9134193098a2e4c070926d81f7a4b18e
+1.0 Generating Networks/1.0.2 Hyperbolic/N100/N100_T0.5_k4_gamma2.5/correlation_matrix.csv	1d6d9683228c350b9d83e74f5a657397b539077a7aa2f95ad104a599f28c93e2
+1.0 Generating Networks/1.0.2 Hyperbolic/N100/N100_T0.5_k4_gamma2.5/observables.csv	21d1c3c0b494b92772edd2d67fbe6d2d06d5fce5293a23e9e40bb32b9f6352d1
+1.0 Generating Networks/1.0.2 Hyperbolic/N100/N100_T0.5_k6_gamma2.0/correlation_matrix.csv	17067443a980f1e1a48bd3967aebc2c76041c4d1e894faeddda148b357657081
+1.0 Generating Networks/1.0.2 Hyperbolic/N100/N100_T0.5_k6_gamma2.0/observables.csv	b5a9e0d31e66a306b6c1470b4ecc14fd6c8a09794a26e38adb4d2197f0a21f8f
+1.0 Generating Networks/1.0.2 Hyperbolic/N100/N100_T0.5_k6_gamma2.5/correlation_matrix.csv	9316bafcd8f65d2245c66d1e2fd913ee95c8ffce75759aafbc5dbd5e3e83955d
+1.0 Generating Networks/1.0.2 Hyperbolic/N100/N100_T0.5_k6_gamma2.5/observables.csv	c8a12599cb277db5aeb25b44b8e12ae9519347498013d6851b5e7ddc37712765
+1.0 Generating Networks/1.0.2 Hyperbolic/N100/N100_T0.5_k6_gamma3.0/correlation_matrix.csv	105f26da70bddd1f0e3689b4f28275ff593ad01e01332eb04491e3f6fe03166d
+1.0 Generating Networks/1.0.2 Hyperbolic/N100/N100_T0.5_k6_gamma3.0/observables.csv	c79113447b62937a0196f4d0591ee802fdfd52d5c396c44f8acc46f81192cd83
+1.0 Generating Networks/1.0.2 Hyperbolic/N100/N100_T0.5_k8_gamma2.5/correlation_matrix.csv	4c9e21b5a3322c3824de02473bbf7d9577d21e901abf949e97e010ff03e7f883
+1.0 Generating Networks/1.0.2 Hyperbolic/N100/N100_T0.5_k8_gamma2.5/observables.csv	4f4ad6d1ddcf00955010818a51a55575bb6dc60e8294e731d765fd38f28454a6
+1.0 Generating Networks/1.0.2 Hyperbolic/N100/N100_T0.7_k6_gamma2.5/correlation_matrix.csv	db12484526a8cf6b34436bddaf47c9ed0a18e1c0e1690d8dae5427684f1c8ff9
+1.0 Generating Networks/1.0.2 Hyperbolic/N100/N100_T0.7_k6_gamma2.5/observables.csv	e58153d7265bc35ee4f7d75e4f6b3632ca2a80e7c88a5668ade0a02dfc7c310f
+1.0 Generating Networks/1.0.2 Hyperbolic/N100/N200_T0.5_k6_gamma2.5/correlation_matrix.csv	6bbff21c7014aee7e39fc00a06fd21bde0fda3c8900f588be20905e279a6ca31
+1.0 Generating Networks/1.0.2 Hyperbolic/N100/N200_T0.5_k6_gamma2.5/observables.csv	5d83eb5c1ac368952c19e2377740e2d151459c6218c005dfc85872c0c7fa4ed3
+1.0 Generating Networks/1.0.2 Hyperbolic/N100/N50_T0.5_k6_gamma2.5/correlation_matrix.csv	b2347641d4f869ad038bcfaaf120a08f7cc00a8d61d0588f146c5316f71526e3
+1.0 Generating Networks/1.0.2 Hyperbolic/N100/N50_T0.5_k6_gamma2.5/observables.csv	f085caaf3a9d1cf6cd106ef27a5f928119544fe28a77cc85b4cfbac3179273c4
+1.0 Generating Networks/1.0.2 Hyperbolic/N1000/N1000_T0.5_k6_gamma2.5/correlation_matrix.csv	7abb98e83d440b0b7069e3c151f0f1b6c04b0d95c54c87d0a94cb6a8f3cdaf11
+1.0 Generating Networks/1.0.2 Hyperbolic/N1000/N1000_T0.5_k6_gamma2.5/observables.csv	da86a763a813f058eb8efbfb219d64673e5ace250749c88405cd19af64047d19
+1.0 Generating Networks/1.0.3 Null Models/dp/empirical_citation/correlation_matrix.csv	a57c4c1a62e06c24952ef197d726d565ad1d9ab6a92c2290996e8dee0b5f46bc
+1.0 Generating Networks/1.0.3 Null Models/dp/empirical_citation/observables.csv	c6c630ff2ccb15de9edea99c721241212eccff2b5d34f57687f27722c4fbfb58
+1.0 Generating Networks/1.0.3 Null Models/dp/empirical_email/correlation_matrix.csv	aec17dc015147fbbaca9f819386e30111eaee6edabcb5f8d66857daa3d2daf20
+1.0 Generating Networks/1.0.3 Null Models/dp/empirical_email/observables.csv	0ec07a4627e908dce024701c0858cca2faaa5b44969d8ccbd8ac0b30935ed8a0
+1.0 Generating Networks/1.0.3 Null Models/dp/empirical_twitch/correlation_matrix.csv	8d198b63cda81e208a6aae21245cc68913cb397814a545db434eb23e548a51ec
+1.0 Generating Networks/1.0.3 Null Models/dp/empirical_twitch/observables.csv	935a90f9b0aede8fa212c5b2834616058c1e59d2812aeb532735e3f6e9526703
+1.0 Generating Networks/1.0.3 Null Models/dp/hyperbolic_N1000/correlation_matrix.csv	2c1f331ac9921584d634af5eecee34b3f37ea7c6aa4dcac8588d9f9c924c709a
+1.0 Generating Networks/1.0.3 Null Models/dp/hyperbolic_N1000/observables.csv	e4f55e534e84bc566ce43e7c20d73f56e9a38d65bdf8b2bbbd71215632fd5b7d
+1.0 Generating Networks/1.0.3 Null Models/dp/hyperbolic_N200/correlation_matrix.csv	33e399a728fb2c153165d78c374c86f9680820aca2e171e4afb61256cf3aa6ff
+1.0 Generating Networks/1.0.3 Null Models/dp/hyperbolic_N200/observables.csv	e7ac637078952f922c8f6abcc030ea74a765cf0420b560266b778238b9c65395
+1.0 Generating Networks/1.0.3 Null Models/dp/hyperbolic_N50/correlation_matrix.csv	e5d3e541869adc5f9585194b0c6ca2920abc7af3276f8be2df12bc7faf7b1333
+1.0 Generating Networks/1.0.3 Null Models/dp/hyperbolic_N50/observables.csv	7c4134fd36814b9f72f3cff2e0b3e1240ad5d14bc29d630cde5e14377d5688ba
+1.0 Generating Networks/1.0.3 Null Models/dp/hyperbolic_T0.3/correlation_matrix.csv	3c1dc08295dd5fb4a4a4b35eb5cb8eee7394f310b53ca1a2f30e6ade72d136b8
+1.0 Generating Networks/1.0.3 Null Models/dp/hyperbolic_T0.3/observables.csv	9664fe9dad0ba3890db6004b6376ea7f2f8be2ba11db6b08304a7b7bbf7844f0
+1.0 Generating Networks/1.0.3 Null Models/dp/hyperbolic_T0.7/correlation_matrix.csv	5563ee6f337330c622419a4faf05f42da0d6bd48e38537a8defa7835dd49482e
+1.0 Generating Networks/1.0.3 Null Models/dp/hyperbolic_T0.7/observables.csv	94fffc51fa909b62ea38f8823867366475187c3e485e948e5a416dd9d86667e2
+1.0 Generating Networks/1.0.3 Null Models/dp/hyperbolic_gamma2.0/correlation_matrix.csv	9692d25c9e0a593c570f1fb9074ff7ebbfc59c7b450d8b4b5ac0b2abe769e77f
+1.0 Generating Networks/1.0.3 Null Models/dp/hyperbolic_gamma2.0/observables.csv	c5af3c90621d615b5969ca8adda3b7ac33426ecf30a9f3e219b693adeaa880fa
+1.0 Generating Networks/1.0.3 Null Models/dp/hyperbolic_gamma3.0/correlation_matrix.csv	c781c3e9ca863f40006040d94bc6a184a8e928840d7d50b8ead1b1478378a61a
+1.0 Generating Networks/1.0.3 Null Models/dp/hyperbolic_gamma3.0/observables.csv	d797815bdadb3c72856a015adacb38fc120cb5999237179e87dcc6caa45e96b3
+1.0 Generating Networks/1.0.3 Null Models/dp/hyperbolic_k4/correlation_matrix.csv	e804dfc5fbd4e8fa748fc4b658007b3f40ba5e7d7933bbad80ebdfed23cbd55f
+1.0 Generating Networks/1.0.3 Null Models/dp/hyperbolic_k4/observables.csv	896b286ab9bed025f247a56c5383a80646427727cc0c4d5ef03126661564e37a
+1.0 Generating Networks/1.0.3 Null Models/dp/hyperbolic_k8/correlation_matrix.csv	44f4dd1f59b40401be0f116fa574597b109e757e763a1292870cd12dad9ce1dc
+1.0 Generating Networks/1.0.3 Null Models/dp/hyperbolic_k8/observables.csv	ee2561c2949d781c9ff72e5767093c4f96ac09349e0cd6e33859f2fcbc6c49de
+1.0 Generating Networks/1.0.3 Null Models/dp/hyperbolic_ref/correlation_matrix.csv	d1c054d84329c5f41b0267c88f96faecb42bc87e264851c34495a35004957c3c
+1.0 Generating Networks/1.0.3 Null Models/dp/hyperbolic_ref/observables.csv	769895c565f9831c7b36ed06148d49bc8b30d3454a3474505c7f972717b4389b
+1.0 Generating Networks/1.0.3 Null Models/dp/waxman_N1000/correlation_matrix.csv	0919ade697099b3f84cf528866ddf80e81378e04504c61fa75dda55169a48f88
+1.0 Generating Networks/1.0.3 Null Models/dp/waxman_N1000/observables.csv	2d20a1a1d06f6de5a5eb0d8db73421ff249cb42acd3348d97e409eb70af71cf8
+1.0 Generating Networks/1.0.3 Null Models/dp/waxman_N200/correlation_matrix.csv	d9c7f52d7e0fb0ef0a40a5f16670ac573ed712178f1897eeae440ec9c3ad1d16
+1.0 Generating Networks/1.0.3 Null Models/dp/waxman_N200/observables.csv	af4882c4dd199ac672990f1c651a5a4a512c6126a3b848146039082d24631f0e
+1.0 Generating Networks/1.0.3 Null Models/dp/waxman_N50/correlation_matrix.csv	2caa94a18a30e56faaef0e2c1b9c352ba6f5c14b170d7bb1cfc106016e69c5a3
+1.0 Generating Networks/1.0.3 Null Models/dp/waxman_N50/observables.csv	7e1191cc80dfb50738413bac5907dbf189334adbdfca0f381e9eec32df78241c
+1.0 Generating Networks/1.0.3 Null Models/dp/waxman_alpha0.1/correlation_matrix.csv	d45b16aa6412188f5098591235eb020f06651a0809781fd53031da3ecc0a73b1
+1.0 Generating Networks/1.0.3 Null Models/dp/waxman_alpha0.1/observables.csv	241eb32a36971352e5755fa07cf6048999e8654c2d3036a28497828638c49700
+1.0 Generating Networks/1.0.3 Null Models/dp/waxman_alpha0.3/correlation_matrix.csv	8000c0fda652d917cf60663bac58e580f2aaa5d455ea2c59b9a05f7cd0f779a7
+1.0 Generating Networks/1.0.3 Null Models/dp/waxman_alpha0.3/observables.csv	a784cf4ea21438ae9e0cb7228737782878697380f0c13615a87319589fd502c5
+1.0 Generating Networks/1.0.3 Null Models/dp/waxman_k4/correlation_matrix.csv	ec2202e233a65e4d8c2c07364a2cd905edfc26bd6bd700b110e0bb0b0e04b9b2
+1.0 Generating Networks/1.0.3 Null Models/dp/waxman_k4/observables.csv	ffbda26c463a6c6a84e034fc177ceac6fcbc6729b1d234bf7489486e6ac74722
+1.0 Generating Networks/1.0.3 Null Models/dp/waxman_k8/correlation_matrix.csv	6a47a7e87d64e3a2e53802c2a930395d656e580343579af0115e0095450515e0
+1.0 Generating Networks/1.0.3 Null Models/dp/waxman_k8/observables.csv	aeeb2bbf7550cc0b819365de6f8c90da8e30c1a521d9df0b47ecb53c5c0a3872
+1.0 Generating Networks/1.0.3 Null Models/dp/waxman_ref/correlation_matrix.csv	0793a44fa42742bdec80bd25af54646819700982c82138ede80e625cd74fa5ea
+1.0 Generating Networks/1.0.3 Null Models/dp/waxman_ref/observables.csv	34fa6eb42fbd61b8f764dcd60de16c0e1b1369f11205d87bb762a18a481ab690
+1.0 Generating Networks/1.0.3 Null Models/er/empirical_citation/correlation_matrix.csv	a6ccabbcfd7148b41557f51f9c89dacdad3a54be728fc549d1cc3e7857031a30
+1.0 Generating Networks/1.0.3 Null Models/er/empirical_citation/observables.csv	3d8a5431fb57e25b082c4e966626cd29476f5edfd6d40e03aca55f09ca802c6f
+1.0 Generating Networks/1.0.3 Null Models/er/empirical_email/correlation_matrix.csv	e9278c15a84142a6ce959724cdc613abec2eec1db3b1af229c08847ba811ebd5
+1.0 Generating Networks/1.0.3 Null Models/er/empirical_email/observables.csv	dd5f8ea24d17da7b448ec77329f954f77f97555392220061d26bf7b5e7431132
+1.0 Generating Networks/1.0.3 Null Models/er/empirical_twitch/correlation_matrix.csv	f56317b09970f3b782c4545a8edbe864a3e7e87a3b08ee3a2ffa99399e513a88
+1.0 Generating Networks/1.0.3 Null Models/er/empirical_twitch/observables.csv	3f4d424656b834cd8720ace84317e7f3590394d97c8b8e8cb00d179adb6734f1
+1.0 Generating Networks/1.0.3 Null Models/er/hyperbolic_N1000/correlation_matrix.csv	82125f60593d93ee7d53b8442923981250192328db83b484d95ba6816c177820
+1.0 Generating Networks/1.0.3 Null Models/er/hyperbolic_N1000/observables.csv	99bb48109da4211b7a397075c561f85a9107b937b96bb8ccc1e834d1a39997eb
+1.0 Generating Networks/1.0.3 Null Models/er/hyperbolic_N200/correlation_matrix.csv	83ab18f088dd8b6f11f843099fca3be74278b42f1ca83f825e07bf97e39316ea
+1.0 Generating Networks/1.0.3 Null Models/er/hyperbolic_N200/observables.csv	70c3f259043fd8602881cfb3ee2c6b98bf035c025d5ee7bbd635ef438b9d6e6d
+1.0 Generating Networks/1.0.3 Null Models/er/hyperbolic_N50/correlation_matrix.csv	5abbef82198a92c6d044125cc980bc5e4fca4ab16854c286af36a9fa842327f0
+1.0 Generating Networks/1.0.3 Null Models/er/hyperbolic_N50/observables.csv	172aefa804744d6b65258e5692bd1d02e8ab3e5515b9be86a82552c748aecf9a
+1.0 Generating Networks/1.0.3 Null Models/er/hyperbolic_T0.3/correlation_matrix.csv	6f9602a20f5c0e76c47543a146dbce0a0fff190eaf36ac31e67da09917f21ff4
+1.0 Generating Networks/1.0.3 Null Models/er/hyperbolic_T0.3/observables.csv	0b77e048bcc9978e5dd74941ad7c9a89c82b61574a23429008b04dbec59006af
+1.0 Generating Networks/1.0.3 Null Models/er/hyperbolic_T0.7/correlation_matrix.csv	731b526dfcd139d958481df8ec2d27b890d65ddc5966e5d90e9d9c6e01a91fd2
+1.0 Generating Networks/1.0.3 Null Models/er/hyperbolic_T0.7/observables.csv	5f4c03d58e93931839f8b2873c4277de2e6dc0718fd204dbd6da545a85d10928
+1.0 Generating Networks/1.0.3 Null Models/er/hyperbolic_gamma2.0/correlation_matrix.csv	937583c19736872917bb8f1b2fe27340f989095c085c4b999e14c39957c32b20
+1.0 Generating Networks/1.0.3 Null Models/er/hyperbolic_gamma2.0/observables.csv	1b4e6c4fb4b2e9cd8496d5bd52ad8f2e037c654fee21f54b6639cbefd6fa8bb8
+1.0 Generating Networks/1.0.3 Null Models/er/hyperbolic_gamma3.0/correlation_matrix.csv	4ac2551042971821af572a3d6c1904609cefc959f2b3b41cf64440c87b2ded2a
+1.0 Generating Networks/1.0.3 Null Models/er/hyperbolic_gamma3.0/observables.csv	24a963144182af3b305499078215193e66e1d3a7e1030a575b13f4679016f6b6
+1.0 Generating Networks/1.0.3 Null Models/er/hyperbolic_k4/correlation_matrix.csv	b0f01d738e43dcea42ac24dd8552bd00a71ac06ec16bc26c12f12605c8c4b2ef
+1.0 Generating Networks/1.0.3 Null Models/er/hyperbolic_k4/observables.csv	10ba7b0bb502dc381cf1f39338f1ed14c88b18dec1018959120c1dc12c5df706
+1.0 Generating Networks/1.0.3 Null Models/er/hyperbolic_k8/correlation_matrix.csv	b0fe440c4975809b8c68627049222659933555312ec27a4179844c807f7f9981
+1.0 Generating Networks/1.0.3 Null Models/er/hyperbolic_k8/observables.csv	f17211c8a8228b1748534fe17c867ed8f73f5288bf1e15c85de0ccc32b85c1d8
+1.0 Generating Networks/1.0.3 Null Models/er/hyperbolic_ref/correlation_matrix.csv	460c27868556460d5c5b81badc7fd79a1131ab5e5d86c7349ca6ce54f47b6acb
+1.0 Generating Networks/1.0.3 Null Models/er/hyperbolic_ref/observables.csv	f3887556af3a97cdc5f74b107be9db1e73eb17d14f1fe538c65c8896a79ecbf3
+1.0 Generating Networks/1.0.3 Null Models/er/waxman_N1000/correlation_matrix.csv	a052e15896cd937adb03ffbc5e8173a4ec6321d92e7df0dc3a13e8d1e3b400f1
+1.0 Generating Networks/1.0.3 Null Models/er/waxman_N1000/observables.csv	b04f858b4a38f95b5cda7d23495256245bc53e258b8ab41051705ff0fbfb2a71
+1.0 Generating Networks/1.0.3 Null Models/er/waxman_N200/correlation_matrix.csv	ec98d810888387a881187804b65530a6cf73c705ce8c11eb7b82db4767d9578c
+1.0 Generating Networks/1.0.3 Null Models/er/waxman_N200/observables.csv	5c887131fcbab4cf095a8cb5ab42cb1f7f1d6ea7a5a6a57c41ea9cbb15a698f1
+1.0 Generating Networks/1.0.3 Null Models/er/waxman_N50/correlation_matrix.csv	4fee4f0ccba4a65ea88b30c03687384bb87dd2f374bae74171925f7b5dbf5ca6
+1.0 Generating Networks/1.0.3 Null Models/er/waxman_N50/observables.csv	f57b8c42687722b1990db46522fbaa6950d98e86dc1abfc2631a2ac582e570d6
+1.0 Generating Networks/1.0.3 Null Models/er/waxman_alpha0.1/correlation_matrix.csv	5ba68496c2e5a632ac71730d733376dbdfcb564963a4eb61b5d0becd35a9c38c
+1.0 Generating Networks/1.0.3 Null Models/er/waxman_alpha0.1/observables.csv	da035ef01fc2197889f2a3c8c9bea0de8c69fdfdad10259e1a07236749fd8356
+1.0 Generating Networks/1.0.3 Null Models/er/waxman_alpha0.3/correlation_matrix.csv	aa7dccdc5fc73f439420a88b88f2aa4e790760e840fa5803de2b52fa4a56c3b2
+1.0 Generating Networks/1.0.3 Null Models/er/waxman_alpha0.3/observables.csv	65d5ad5ad57a8ef4f6feb2cc54d3d0d7c62d5b356a189c506319fc972304096f
+1.0 Generating Networks/1.0.3 Null Models/er/waxman_k4/correlation_matrix.csv	c0186af016c72683ba7f8bfccbcec4f5ebc8d89a173f4bd7cbf29efba609e374
+1.0 Generating Networks/1.0.3 Null Models/er/waxman_k4/observables.csv	9ee6822bcda563c2cdc2a27c3d0a3f2c007b0b752ff3764ef978129cc8ab4989
+1.0 Generating Networks/1.0.3 Null Models/er/waxman_k8/correlation_matrix.csv	445c23e13fffeaafb0cda04ce4dce18ad351ac740ba2a30d72c124c2298aece4
+1.0 Generating Networks/1.0.3 Null Models/er/waxman_k8/observables.csv	506b5aa56662dcb161e5ca7d53f078ae17dbcc0c04644912f35f14a2a33d5a54
+1.0 Generating Networks/1.0.3 Null Models/er/waxman_ref/correlation_matrix.csv	01e65f223cf6e62458a40883c9237d994e453cf0ef291301fd86a01200b7a12c
+1.0 Generating Networks/1.0.3 Null Models/er/waxman_ref/observables.csv	42712ea2d776406fe55bdf246c728708f60347269b776965712627de856b394c
+1.0 Generating Networks/generation_log.csv	ecf25468c92de0b072e757876ff4deb26a1b8a9d864ae5c81b557ac4cf48fb4d
+Real World Data (citation)/citation_ensemble/citation_numeric_observables.csv	ce19f0cbbfd21143ae7f6dcf87f15bdb487636604d66e6c95e03ad47c5934f1a
+Real World Data (email-Enron)/email_ensemble/email_numeric_observables.csv	fe6a711d84a05d9bbba699d5900dfe1a570408770f7d8141149473ac7f6a1303
+Real World Data (twitch)/twitch_ensemble/twitch_numeric_observables.csv	51e4a2884bcfbf4e99a1a8171479932e1bbcb5de44f9f744fa690ae5a55916ee
+1.3 Validation/results/spectra/correlations.csv	4b6a249855cd81676d1150bd0339cc9f27a43e8c16958e0319322cfdd6120e86
+1.3 Validation/results/spectra/eigenvalues.csv	fa621058ea34006306d8be60e6f666ea2538087772f134581c315eeeb920b5f6
+1.3 Validation/results/spectra/eigenvectors.csv	f40e74f68ead7978a313e84f19dc32c893629e9bce1b90a7711ac11778e91517
+1.3 Validation/results/spectra/observable_set.json	d05a2d00a99d46001f7d0017dd43a1fced9b8102b8ec37e0ad87c27128dc2080
+1.3 Validation/results/spectra/summary.csv	a725e5e779ec883b236b1accfbf7569d13b9148a3b555c3f32e5704ab0adcb70
+1.3 Validation/results/validation/convergence.csv	05cfa65496201d9c31058132db5e64cf12017937d1b399c23f5516cf39341409
+1.3 Validation/results/validation/empirical_distance.csv	7e9d9fa1bb69b1b547768198780a584fdeb1e9037d9b8cf74e349a2a365e9c21
+1.3 Validation/results/validation/mode_similarity.csv	24d387adf43ea3053990453a76fcb019d3a40867460892a7b2e82574a4254c30
+1.3 Validation/results/validation/model_distance.csv	53bd739f958d029ac20a2d54936187eeeb3d8e7c337f5d605d51b1d327e985da
+1.3 Validation/results/validation/redundancy.csv	6f21f707b882cf945304c68a38d7d6ea8139827f1442be73eb25cacd30e56856
+1.3 Validation/results/validation/redundancy_groups.csv	8b1b4f2c2c07ca101a951acdb26705ad4d9f18bed8a652efb8d5f5e664b59ad3
+1.3 Validation/results/validation/stability.csv	453a7ee255d2c5f563f6370e87497e83f34e5569faf28768f025116b5f915027
+1.3 Validation/results/validation/stability_baseline.csv	4de1c2908884c0704e197cdc8e4bc9e4f4140eeecfb0320e1f92ebb7cdc9cd96
+1.3 Validation/results/validation/subsample_overlap.csv	94bf2597dbddea6c246a76e210aafddf4de414c8c9fbe55516a40d16e610d297

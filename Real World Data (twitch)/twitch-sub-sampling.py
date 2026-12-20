@@ -1,73 +1,57 @@
-import numpy as np
-import pandas as pd
-import networkx as nx
+# Connected subsamples of the Twitch DE friendship network.
+#
+# Each subsample of n = 3000 nodes is grown by a randomized breadth-first
+# expansion from a uniformly random start node of the largest connected
+# component; neighbours are visited in random order. The subsample is the
+# subgraph induced by the visited nodes, so it is connected and has exactly
+# n nodes.
+#
+# CHANGE IN VERSION 1 (an analytical change, not a refactoring):
+# - The earlier version drew 3000 nodes uniformly at random and kept the
+#   largest connected component of the induced subgraph if it had at least
+#   90 % of the nodes. Uniform node sampling thins every node's neighbourhood
+#   (on average a node keeps about 3000/9498 of its links), so the subsamples
+#   had much lower degrees and clustering than the network, and their size
+#   varied. The citation and email data were instead sampled from a k-core.
+#   All three datasets now use the same breadth-first procedure on the whole
+#   largest component.
+# - 200 realizations (the synthetic ensemble size M) instead of 20, and one
+#   random stream per realization (netgeom/design.py) instead of seed 42.
+#
+# Output: twitch_subsamples/subsamples.npz (not version-controlled)
+
+import sys
 from pathlib import Path
 
-RANDOM_SEED = 42
-np.random.seed(RANDOM_SEED)
+ROOT = next(p for p in Path(__file__).resolve().parents if (p / "netgeom").is_dir())
+sys.path.insert(0, str(ROOT))
 
-N_SUBSAMPLE = 3000      # target nodes per realization
-N_REALIZATIONS = 20    # number of realizations
-MAX_TRIES = 200        # safety cap to avoid infinite loops
+from netgeom.design import by_name, networks_path              # noqa: E402
+from netgeom.empirical import bfs_subsample, load_edgelist     # noqa: E402
+from netgeom.design import realization_rngs                     # noqa: E402
+from netgeom.workflow import save_graphs                        # noqa: E402
+from netgeom.workflow import record_generation                 # noqa: E402
 
-
-def load_network(edges_file):
-    edges = pd.read_csv(edges_file)
-    G = nx.from_pandas_edgelist(
-        edges,
-        source=edges.columns[0],
-        target=edges.columns[1]
-    )
-    # Work only with the giant component
-    if not nx.is_connected(G):
-        G = G.subgraph(max(nx.connected_components(G), key=len)).copy()
-    return G
+ENSEMBLE = "empirical_twitch"
 
 
-def generate_subsamples(G, n_nodes, n_realizations):
-    nodes = np.array(list(G.nodes()))
-    subsamples = []
-    tries = 0
-
-    while len(subsamples) < n_realizations and tries < MAX_TRIES:
-        tries += 1
-
-        sampled_nodes = np.random.choice(nodes, n_nodes, replace=False)
-        H = G.subgraph(sampled_nodes).copy()
-
-        # Always take the largest connected component
-        if not nx.is_connected(H):
-            H = H.subgraph(max(nx.connected_components(H), key=len)).copy()
-
-        # Ensure size is reasonable
-        if H.number_of_nodes() >= int(0.9 * n_nodes):
-            subsamples.append(H)
-
-    if len(subsamples) < n_realizations:
-        raise RuntimeError(
-            f"Only generated {len(subsamples)} subsamples. "
-            f"Increase MAX_TRIES or reduce N_SUBSAMPLE."
-        )
-
-    return subsamples
+def generate_subsamples(G, n_nodes, n_realizations, ensemble_id):
+    """Connected breadth-first subsamples; realization i uses its own random stream."""
+    return [bfs_subsample(G, n_nodes, realization_rngs(ensemble_id, i)[0]) for i in range(n_realizations)]
 
 
 def main():
-    base = Path(__file__).parent
-    edges_file = base / "twitch" / "DE" / "musae_DE_edges.csv"
+    e = by_name(ENSEMBLE)
+    N_SUBSAMPLE = e["params"]["n"]       # target nodes per realization (3000)
+    N_REALIZATIONS = e["M"]              # number of realizations (200)
 
-    G = load_network(edges_file)
-    subsamples = generate_subsamples(G, N_SUBSAMPLE, N_REALIZATIONS)
+    G = load_edgelist(ROOT / e["params"]["file"])
+    subsamples = generate_subsamples(G, N_SUBSAMPLE, N_REALIZATIONS, e["id"])
 
-    outdir = Path("twitch_subsamples")
-    outdir.mkdir(exist_ok=True)
-
-    for i, H in enumerate(subsamples):
-        nx.write_edgelist(
-            H,
-            outdir / f"subsample_{i}.edgelist",
-            data=False
-        )
+    out = networks_path(ENSEMBLE)
+    out.parent.mkdir(exist_ok=True)
+    save_graphs(out, subsamples)
+    record_generation(ENSEMBLE, subsamples)
 
     print(f"Saved {len(subsamples)} subsampled realizations")
 

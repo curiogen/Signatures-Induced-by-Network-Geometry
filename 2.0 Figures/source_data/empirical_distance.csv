@@ -1,0 +1,10 @@
+dataset,comparison,median,q05,q95
+citation,real_vs_dp,0.666392,0.642503,0.6912
+citation,real_vs_er,0.829566,0.814649,0.844094
+citation,real_vs_real,0.11109,0.0800467,0.156595
+email,real_vs_dp,0.466071,0.429551,0.510672
+email,real_vs_er,0.77893,0.760664,0.79826
+email,real_vs_real,0.107944,0.0704651,0.187487
+twitch,real_vs_dp,0.309805,0.279236,0.363063
+twitch,real_vs_er,0.982009,0.955316,1.00527
+twitch,real_vs_real,0.0888474,0.060636,0.149612

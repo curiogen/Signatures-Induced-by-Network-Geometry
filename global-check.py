@@ -1,73 +1,67 @@
 # =============================================================================
-# Interpretation of the cross-network spectral structure results
+# Cross-network comparison of the spectral structure
 # =============================================================================
 #
-# This analysis compares the correlation structure of observables across
-# different real-world networks using a spectral (eigenvalue) perspective.
-# Each network is represented as a "cloud" of observables, where the
-# correlation matrix captures how these observables co-vary across
-# realizations.
+# This analysis compares the correlation structure of observables across the
+# three real-world networks, and against the synthetic models and the null
+# models, using a spectral (eigenvalue) perspective. Each network is
+# represented as a "cloud" of subsamples in observable space, where the
+# correlation matrix captures how the observables co-vary across realizations.
 #
 # The leading eigenvalue and its associated eigenvector describe the dominant
-# collective direction of this cloud. A larger leading eigenvalue ratio
-# indicates that most observables align along a single direction, meaning the
-# cloud is elongated and effectively low-dimensional rather than isotropic.
+# collective direction of this cloud. A larger leading eigenvalue share
+# lambda_1/p indicates that most observables align along a single direction,
+# meaning the cloud is elongated and effectively low-dimensional rather than
+# isotropic. Complementary measures: the number of eigenmodes needed for 80 %
+# of the variance, and the spectral gap lambda_1 - lambda_2.
 #
-# In the results, the citation network has a higher leading eigenvalue ratio
-# than the email network. This implies that the citation observable cloud is
-# more strongly aligned and more low-dimensional. In contrast, the email
-# network exhibits a more diffuse cloud, indicating multiple competing
-# structural effects.
-#
-# The number of eigenmodes required to explain 80% of the variance provides a
-# complementary measure. The citation network requires fewer modes than the
-# email network, confirming that its structure is governed by fewer dominant
-# collective constraints.
-#
-# The spectral gap (difference between the first and second eigenvalues) is
-# larger for the citation network. This separation means the leading collective
-# mode is clearly distinguished from the rest, making the structure more
-# stable and interpretable rather than fragmented.
-#
-# Observable-group weights further validate this interpretation. In citation
-# networks, clustering-related observables contribute less to the leading
-# mode, which is expected due to the absence of social triadic closure.
-# Path-length and core-related observables contribute more strongly, reflecting
-# hierarchical citation chains and core–periphery organization.
-#
-# In contrast, email networks retain stronger clustering contributions,
-# consistent with communication-driven social interactions.
-#
-# Overall, these results show that the method does not simply detect generic
-# low-dimensionality. It distinguishes different geometric regimes of
-# real-world networks in a principled way, with observable clouds structured
-# according to known domain-specific mechanisms.
+# CHANGES IN VERSION 1
+# --------------------
+# - Bug fix: the leading eigenvector was taken as vecs[:, 0] of numpy's eigh,
+#   whose eigenvalues are in ASCENDING order, i.e. the eigenvector of the
+#   smallest eigenvalue. The observable-group weights therefore described the
+#   least important direction. The leading eigenvector is now the one of the
+#   largest eigenvalue.
+# - Bug fix: the Twitch matrix was read from twitch_correlations/, which the
+#   Twitch scripts never write (they write correlations/), so Twitch was
+#   silently left out. Paths are now relative to this file.
+# - Each network is compared with its own Erdos-Renyi and degree-preserving
+#   nulls and with the synthetic reference models, and lambda_1/p is given with
+#   its bootstrap 95 % interval. A difference between two networks is only
+#   informative if it exceeds these intervals, and a "geometric regime" can
+#   only be read from the spectrum if the nulls do not reproduce it.
+# - The earlier interpretation (citation more low-dimensional than email,
+#   explained by citation chains and social triadic closure) was written
+#   before these controls and is not assumed here; the conclusions printed
+#   below are computed from the results.
 # =============================================================================
 
+import sys
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
-from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+sys.path.insert(0, str(ROOT))
+
+from netgeom import slices                  # noqa: E402
+from netgeom.design import VALIDATION       # noqa: E402
 
 CORR_FILES = {
-    "email": Path("Real World Data (email-Enron)/email_correlations/corr_email.csv"),
-    "citation": Path("Real World Data (citation)/citation_correlations/corr_citation.csv"),
-    "twitch": Path("Real World Data (twitch)/twitch_correlations/corr_twitch.csv"),
+    "email": ROOT / "Real World Data (email-Enron)" / "email_correlations" / "corr_email.csv",
+    "citation": ROOT / "Real World Data (citation)" / "citation_correlations" / "corr_citation.csv",
+    "twitch": ROOT / "Real World Data (twitch)" / "correlations" / "corr_twitch.csv",
 }
-
-EPS = 1e-8
 
 
 def load_corr(path):
     df = pd.read_csv(path, index_col=0)
-    C = df.values
-    C = 0.5 * (C + C.T) + EPS * np.eye(C.shape[0])
-    return C, df.index.tolist()
+    return df.values, df.index.tolist()
 
 
 def spectrum_metrics(C):
-    vals, vecs = np.linalg.eigh(C)
-    vals = np.sort(vals)[::-1]
+    vals, vecs = slices.spectrum(C)          # largest eigenvalue first
     cum = np.cumsum(vals) / np.sum(vals)
 
     return {
@@ -76,7 +70,7 @@ def spectrum_metrics(C):
         "modes_80pct": int(np.searchsorted(cum, 0.8) + 1),
         "spectral_gap": vals[0] - vals[1] if len(vals) > 1 else np.nan,
         "eigenvalues": vals,
-        "v1": vecs[:, np.argsort(vals)[::-1][0]],
+        "v1": vecs[:, 0],                    # eigenvector of the largest eigenvalue
     }
 
 
@@ -89,9 +83,9 @@ def observable_groups(labels, v1):
 
     for name, w in zip(labels, np.abs(v1)):
         lname = name.lower()
-        if "clustering" in lname or "triangle" in lname or "square" in lname:
+        if "clustering" in lname or "transitivity" in lname or "jaccard" in lname:
             groups["clustering"].append(w)
-        elif "path" in lname or "core" in lname or "eccentric" in lname:
+        elif "path" in lname or "core" in lname or "diameter" in lname:
             groups["path_core"].append(w)
         else:
             groups["other"].append(w)
@@ -99,33 +93,47 @@ def observable_groups(labels, v1):
     return {k: np.mean(v) if v else 0.0 for k, v in groups.items()}
 
 
+summ = slices.spectra_summary()
+modes = pd.read_csv(VALIDATION / "mode_similarity.csv").set_index(["ensemble_a", "ensemble_b"])["cos_v1"]
+
 rows = []
-
 for name, path in CORR_FILES.items():
-    if not path.exists():
-        continue
-
     C, labels = load_corr(path)
     spec = spectrum_metrics(C)
     groups = observable_groups(labels, spec["v1"])
+    ens = f"empirical_{name}"
+    s = summ.loc[ens]
 
     rows.append({
         "network": name,
         "lambda1_ratio": spec["lambda1_ratio"],
+        "lambda1_ci_low": s.lambda1_share_ci_low,
+        "lambda1_ci_high": s.lambda1_share_ci_high,
+        "er_null_lambda1_ratio": summ.loc[f"er_{ens}", "lambda1_share"],
+        "dp_null_lambda1_ratio": summ.loc[f"dp_{ens}", "lambda1_share"],
         "modes_for_80pct": spec["modes_80pct"],
         "spectral_gap": spec["spectral_gap"],
         "clustering_weight": groups["clustering"],
         "path_core_weight": groups["path_core"],
+        "cos_v1_dp_null": modes[(ens, f"dp_{ens}")],
+        "cos_v1_hyperbolic": modes[(ens, "hyperbolic_ref")],
+        "cos_v1_waxman": modes[(ens, "waxman_ref")],
     })
 
 df = pd.DataFrame(rows).set_index("network")
-df.to_csv("cross_network_structure_summary.csv")
+df.to_csv(ROOT / "cross_network_structure_summary.csv", float_format="%.4f")
 
+pd.set_option("display.width", 160)
 print("\n===== CROSS-NETWORK STRUCTURE CHECK =====\n")
-print(df)
+print(df.round(3).T)
 
-print("\nINTERPRETATION RULES:")
-print("- Higher lambda1_ratio → more low-dimensional")
-print("- Fewer modes_for_80pct → stronger collective structure")
-print("- Lower clustering_weight in citation is expected")
-print("- Higher path_core_weight in citation is expected")
+print("\nREADING THE TABLE:")
+for name, r in df.iterrows():
+    above = r.lambda1_ci_low > max(r.er_null_lambda1_ratio, r.dp_null_lambda1_ratio)
+    print(f"- {name}: lambda_1/p = {r.lambda1_ratio:.2f} [{r.lambda1_ci_low:.2f}, {r.lambda1_ci_high:.2f}], "
+          f"{'above' if above else 'not above'} both nulls "
+          f"(ER {r.er_null_lambda1_ratio:.2f}, DP {r.dp_null_lambda1_ratio:.2f}); "
+          f"leading mode |cos| with its degree-preserving null {r.cos_v1_dp_null:.2f}, "
+          f"with hyperbolic {r.cos_v1_hyperbolic:.2f}, with Waxman {r.cos_v1_waxman:.2f}.")
+print("- Two networks differ in lambda_1/p only if their intervals do not overlap.")
+print("- A leading mode close to the degree-preserving null's reflects the degree sequence, not geometry.")
